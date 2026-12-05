@@ -1,4 +1,4 @@
-// Форма „Запишете час“ — показва се само ако в Cloudflare е настроен канал за заявките.
+// Форма „Запишете час“ — показва се само когато е включена в Cloudflare (FORM_ENABLED = 1).
 (function () {
   var form = document.getElementById("bookingForm");
   var fallback = document.getElementById("bookingFallback");
@@ -26,7 +26,7 @@
       if (cfg.turnstileSiteKey) {
         turnstileOn = true;
         window.onTurnstileLoad = function () {
-          window.turnstile.render("#turnstileBox", { sitekey: cfg.turnstileSiteKey, language: "bg" });
+          window.turnstile.render("#turnstileBox", { sitekey: cfg.turnstileSiteKey, language: "bg", appearance: "interaction-only", size: "flexible" });
         };
         var s = document.createElement("script");
         s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit";

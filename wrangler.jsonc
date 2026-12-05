@@ -10,7 +10,17 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Променливите, зададени в таблото на Cloudflare, се запазват при всяко качване.
+  // Формата праща имейл през Cloudflare Email Routing (включен за barokamera-varna.com;
+  // o-terapi@mail.bg трябва да е потвърден в Email Routing → Destination addresses).
+  "send_email": [{ "name": "MAIL", "destination_address": "o-terapi@mail.bg" }],
+  "vars": {
+    "CONTACT_TO": "o-terapi@mail.bg",
+    "CONTACT_FROM": "zapis@barokamera-varna.com",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGhFMFRkWylxlPan"
+  },
+  // Задават се в таблото (Settings → Variables and Secrets) и се пазят при всяко качване:
+  //   TURNSTILE_SECRET (Secret) – тайният ключ на Turnstile widget-а „barokamera-varna.com форма за записване“
+  //   FORM_ENABLED = 1          – показва формата на сайта (след като o-terapi@mail.bg е потвърден)
   "keep_vars": true,
   "observability": { "enabled": true }
 }
