@@ -59,14 +59,11 @@
       opacity: 0.06;
     }
     .certs-section h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 400; margin-bottom: 3rem; }
-    .cert-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--stone); border: 1px solid var(--stone); }
+    .cert-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; position: relative; }
     .cert-item {
-      background: var(--white);
-      padding: 2rem 2.5rem;
-      display: flex; align-items: flex-start; gap: 1.2rem;
-      transition: background 0.2s;
+      padding: 1.6rem 1.8rem;
+      display: flex; align-items: center; gap: 1.1rem;
     }
-    .cert-item:hover { background: var(--accent-light); }
     .cert-check {
       width: 28px; height: 28px; border-radius: 50%;
       background: var(--accent-light);
@@ -171,27 +168,27 @@
   <div class="section-tag">Сертификати</div>
   <h2>Европейски стандарти<br/>за безопасност</h2>
   <div class="cert-list">
-    <div class="cert-item">
+    <div class="cert-item soft-card">
       <div class="cert-check">✓</div>
       <p>Норми за медицински изделия <strong>EN14931</strong></p>
     </div>
-    <div class="cert-item">
+    <div class="cert-item soft-card">
       <div class="cert-check">✓</div>
       <p>Директива за съоръжения под налягане <strong>97/23/ЕС и PED 2014/68/EU</strong></p>
     </div>
-    <div class="cert-item">
+    <div class="cert-item soft-card">
       <div class="cert-check">✓</div>
       <p>Директива за медицински устройства <strong>93/42/EEC</strong></p>
     </div>
-    <div class="cert-item">
+    <div class="cert-item soft-card">
       <div class="cert-check">✓</div>
       <p>Системи за управление на качеството <strong>BS EN ISO 13485:2012</strong></p>
     </div>
-    <div class="cert-item">
+    <div class="cert-item soft-card">
       <div class="cert-check">✓</div>
       <p>Противопожарна система съгласно <strong>EN16081, NFPA-99</strong></p>
     </div>
-    <div class="cert-item">
+    <div class="cert-item soft-card">
       <div class="cert-check">✓</div>
       <p>Пълно съответствие с изискванията за <strong>медицински клас</strong> оборудване</p>
     </div>

@@ -32,13 +32,14 @@
     .conditions-section h2 { font-family: var(--serif); font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 400; margin-bottom: 3rem; }
 
     .conditions-primary {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
-      background: var(--stone); border: 1px solid var(--stone);
-      margin-bottom: 3rem;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+      margin-bottom: 3.5rem;
     }
     .cond-primary-item {
-      background: #2c3e50;
-      padding: 2rem 2.5rem;
+      background: linear-gradient(145deg, #2c3e50 0%, #1e3a5f 100%);
+      padding: 2rem 2.3rem; border-radius: 1rem;
+      border-left: 3px solid #7fb3d3;
+      box-shadow: 0 10px 30px rgba(28,42,60,0.15);
     }
     .cond-primary-item h3 { color: var(--white); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.4rem; }
     .cond-primary-item p { color: rgba(255,255,255,0.78); font-size: 0.84rem; line-height: 1.6; }
@@ -47,16 +48,10 @@
       font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--mid); margin-bottom: 1.5rem;
     }
-    .conditions-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-      background: var(--stone); border: 1px solid var(--stone);
-    }
-    .cond-item {
-      background: var(--white); padding: 1.8rem 2rem;
-      transition: background 0.2s;
-    }
-    .cond-item:hover { background: var(--accent-light); }
-    .cond-item h3 { font-size: 0.82rem; font-weight: 500; color: var(--dark); margin-bottom: 0.4rem; }
+    .conditions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .cond-item { padding: 1.6rem 1.7rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .cond-ico { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
+    .cond-item h3 { font-size: 0.92rem; font-weight: 500; color: var(--dark); margin-bottom: 0.4rem; }
     .cond-item p { font-size: 0.84rem; line-height: 1.65; color: var(--mid); }
 
     @media (max-width: 900px) {
@@ -117,53 +112,89 @@
 
   <div class="conditions-label">Допълнителни приложения</div>
   <div class="conditions-grid">
-    <div class="cond-item">
-      <h3>🧫 Тежки инфекции</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🧫</span>
+      <div>
+      <h3>Тежки инфекции</h3>
       <p>Некротизиращи фасциити, устойчиви микози, лепра, остеомиелит.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>🔬 Пластична хирургия</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🔬</span>
+      <div>
+      <h3>Пластична хирургия</h3>
       <p>За трудно заздравяващи рани и присаждане на кожа.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>🦴 Травматология</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🦴</span>
+      <div>
+      <h3>Травматология</h3>
       <p>Увреждания с разкъсване на меките тъкани и фрактури на костите.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>❤️ Сърдечно-съдови</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">❤️</span>
+      <div>
+      <h3>Сърдечно-съдови</h3>
       <p>Исхемична болест на сърцето, след миокарден инфаркт, аритмии.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>🧠 Неврология</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🧠</span>
+      <div>
+      <h3>Неврология</h3>
       <p>Мозъчни инсулти, множествена склероза, Алцхаймер, мигрена, деменция.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>👶 ДЦП и аутизъм</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">👶</span>
+      <div>
+      <h3>ДЦП и аутизъм</h3>
       <p>Затруднения в речта, хиперактивност и разстройства в развитието.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>👁️ Офталмология</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">👁️</span>
+      <div>
+      <h3>Офталмология</h3>
       <p>Запушвания на централната артерия на ретината. Пигментация.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>🦷 Дентална медицина</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🦷</span>
+      <div>
+      <h3>Дентална медицина</h3>
       <p>Пародонтоза, поставяне на зъбни импланти, лицево-челюстна хирургия.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>🩸 Диабет</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🩸</span>
+      <div>
+      <h3>Диабет</h3>
       <p>Диабет и неговите усложнения, включително диабетно стъпало.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>👂 Оториноларингология</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">👂</span>
+      <div>
+      <h3>Оториноларингология</h3>
       <p>Остро оглушаване, акустична травма, Мениеров синдром, тинитус.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>🫁 Белодробни</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🫁</span>
+      <div>
+      <h3>Белодробни</h3>
       <p>Абсцеси на белия дроб, белодробна емболия.</p>
+      </div>
     </div>
-    <div class="cond-item">
-      <h3>🏋️ Спорт</h3>
+    <div class="cond-item soft-card">
+      <span class="cond-ico" aria-hidden="true">🏋️</span>
+      <div>
+      <h3>Спорт</h3>
       <p>Повишаване на издръжливостта и бързо възстановяване след тренировки.</p>
+      </div>
     </div>
   </div>
 </section>
