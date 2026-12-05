@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакти — Барокамера Варна</title>
+  <meta name="description" content="Контакти на Барокамера Варна — ул. „Родопи“ №11, тел. 0887 826 832, 0888 536 147, o-terapi@mail.bg. Работно време, цени и записване на час." />
+  <link rel="canonical" href="https://barokamera-varna.com/kontakti" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#2a5f8f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bg_BG" />
+  <meta property="og:site_name" content="Барокамера Варна" />
+  <meta property="og:title" content="Контакти — Барокамера Варна" />
+  <meta property="og:description" content="Контакти на Барокамера Варна — ул. „Родопи“ №11, тел. 0887 826 832, 0888 536 147, o-terapi@mail.bg. Работно време, цени и записване на час." />
+  <meta property="og:url" content="https://barokamera-varna.com/kontakti" />
+  <meta property="og:image" content="https://barokamera-varna.com/images/og.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+    }
+    .contacts-info {
+      padding: 6rem 5rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 3rem;
+    }
+    .contact-block { display: flex; flex-direction: column; gap: 0.4rem; }
+    .contact-block-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid);
+    }
+    .contact-block-value {
+      font-family: var(--serif); font-size: 1.4rem; color: var(--dark); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-block-value:hover { color: var(--accent); }
+    .contact-block-value.small { font-family: var(--sans); font-size: 1rem; font-weight: 400; }
+
+    .price-box {
+      border: 1px solid var(--stone);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: var(--off);
+    }
+    .price-item {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--stone);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-who { font-size: 0.8rem; font-weight: 500; color: var(--dark); }
+    .price-amounts { display: flex; align-items: baseline; gap: 0.6rem; }
+    .price-eur { font-family: var(--serif); font-size: 1.8rem; color: var(--dark); line-height: 1; }
+    .price-sep { font-size: 0.75rem; color: var(--stone); }
+    .price-bgn { font-size: 1rem; color: var(--mid); font-weight: 300; }
+    .price-note { font-size: 0.68rem; color: var(--mid); padding: 0.8rem 2rem; background: var(--white); border-top: 1px solid var(--stone); line-height: 1.5; }
+
+    .contacts-map {
+      background: var(--off);
+      border-left: 1px solid var(--stone);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-iframe {
+      width: 100%; height: 100%; min-height: 500px; border: none;
+    }
+    .map-overlay-card {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      background: var(--white);
+      border: 1px solid var(--stone);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.8rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    .map-overlay-card strong { display: block; font-size: 0.85rem; color: var(--dark); margin-bottom: 0.2rem; }
+    .map-overlay-card span { font-size: 0.75rem; color: var(--mid); }
+
+    .entity-section {
+      padding: 4rem 5rem;
+      border-top: 1px solid var(--stone);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    }
+    .entity-name { font-family: var(--serif); font-size: 1.5rem; color: var(--dark); }
+    .entity-sub { font-size: 0.8rem; color: var(--mid); margin-top: 0.3rem; }
+
+    .contact-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .booking {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+      padding: 6rem 5rem; background: var(--off); border-top: 1px solid var(--stone);
+      scroll-margin-top: 80px;
+    }
+    .booking .section-tag { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; display: block; }
+    .booking h2 { font-family: var(--serif); font-size: clamp(2rem, 3vw, 3rem); font-weight: 400; line-height: 1.15; margin-bottom: 1.2rem; }
+    .booking h2 em { font-style: italic; color: var(--accent); }
+    .booking-intro p { font-size: 0.95rem; line-height: 1.8; color: var(--mid); max-width: 380px; }
+    .booking-phones { margin-top: 1.5rem; font-size: 0.85rem !important; }
+    .booking-phones a { color: var(--dark); text-decoration: none; font-weight: 500; }
+    .booking-phones a:hover { color: var(--accent); }
+
+    .booking-box { background: var(--white); border: 1px solid var(--stone); border-radius: 1rem; padding: 2.5rem; }
+    .booking-fallback { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+    .booking-fallback p { font-size: 0.9rem; color: var(--mid); }
+    .booking-fallback-phone { font-family: var(--serif); font-size: 1.8rem; color: var(--dark); text-decoration: none; }
+    .booking-fallback-phone:hover { color: var(--accent); }
+    .booking-hours { margin-top: 0.8rem; font-size: 0.8rem !important; }
+
+    .booking-form { display: flex; flex-direction: column; gap: 1.3rem; }
+    .booking-form[hidden] { display: none; }
+    .field { display: flex; flex-direction: column; gap: 0.45rem; border: none; min-width: 0; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field label, .field legend { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding: 0; }
+    .field legend { margin-bottom: 0.45rem; }
+    .optional { text-transform: none; letter-spacing: 0; font-weight: 300; }
+    .field input[type=text], .field input[type=tel], .field input[type=date], .field select, .field textarea {
+      font: inherit; font-weight: 400; font-size: 0.95rem; color: var(--dark);
+      background: var(--off); border: 1px solid var(--stone); border-radius: 0.6rem;
+      padding: 0.8rem 1rem; width: 100%; transition: border-color 0.2s, background 0.2s;
+    }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: var(--white); }
+    .field input.invalid { border-color: #b3261e; }
+    .field-hint { font-size: 0.72rem; color: var(--mid); line-height: 1.5; }
+    .choice-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .field label.choice { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; font-weight: 400; color: var(--dark);
+      border: 1px solid var(--stone); border-radius: 2rem; padding: 0.55rem 1rem; cursor: pointer; text-transform: none !important; letter-spacing: 0 !important; }
+    .field label.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-light); }
+    .choice input { accent-color: var(--accent); }
+    .consent { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.8rem; line-height: 1.6; color: var(--mid); cursor: pointer; }
+    .consent input { margin-top: 0.3rem; accent-color: var(--accent); flex-shrink: 0; }
+    .consent a { color: var(--accent); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .booking-submit { border: none; cursor: pointer; align-self: flex-start; font-family: inherit; }
+    .booking-submit:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .form-status { font-size: 0.85rem; line-height: 1.6; min-height: 1.2em; }
+    .form-status.ok { color: #1e6b3a; }
+    .form-status.err { color: #b3261e; }
+    .booking-done { text-align: left; }
+    .booking-done h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .booking-done p { font-size: 0.95rem; line-height: 1.8; color: var(--mid); }
+
+    @media (max-width: 900px) {
+      .booking { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+      .booking-box { padding: 1.5rem; }
+      .field-row { grid-template-columns: 1fr; }
+      .contacts-layout { grid-template-columns: 1fr; }
+      .contacts-info { padding: 4rem 1.5rem; }
+      .contacts-map { border-left: none; border-top: 1px solid var(--stone); }
+      .entity-section { padding: 3rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      .price-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">Барокамера Варна</a>
+  <ul class="nav-links">
+    <li><a href="/">ХБОТ</a></li>
+    <li><a href="/barokamera">Барокамера</a></li>
+    <li><a href="/prilozhenie">Приложение</a></li>
+    <li><a href="/protivopokazania">Противопоказания</a></li>
+    <li><a href="/kontakti" class="nav-cta active">Контакти</a></li>
+  </ul>
+<button class="hamburger" id="hamburger" aria-label="Меню"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <span class="page-tag fade-up fade-up-1">Свържете се с нас</span>
+    <h1 class="fade-up fade-up-2">Контакти</h1>
+  </div>
+</div>
+
+<div class="contacts-layout">
+  <div class="contacts-info">
+    <div class="contact-block">
+      <span class="contact-block-label">Адрес</span>
+      <span class="contact-block-value small">гр. Варна, ул. "Родопи" №11</span>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Телефон</span>
+      <a class="contact-block-value" href="tel:0887826832">0887 826 832</a>
+      <a class="contact-block-value" href="tel:0888536147">0888 536 147</a>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Имейл</span>
+      <a class="contact-block-value small" href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Работно време</span>
+      <span class="contact-block-value small">Понеделник – петък: 9:00 – 18:00</span>
+      <span class="contact-block-value small">Събота и неделя: 10:00 – 14:00</span>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Цени на процедура</span>
+      <div class="price-box">
+        <div class="price-item">
+          <span class="price-who">Възрастни</span>
+          <div class="price-amounts">
+            <span class="price-eur">30 €</span>
+            <span class="price-sep">/</span>
+            <span class="price-bgn">58.69 лв.</span>
+          </div>
+        </div>
+        <div class="price-item">
+          <span class="price-who">Деца</span>
+          <div class="price-amounts">
+            <span class="price-eur">25 €</span>
+            <span class="price-sep">/</span>
+            <span class="price-bgn">48.91 лв.</span>
+          </div>
+        </div>
+        <div class="price-note">Цените са посочени в евро и левова равностойност съгласно фиксирания курс 1 EUR = 1.95583 BGN</div>
+      </div>
+    </div>
+    <div class="contact-actions">
+      <a href="#zapis" class="btn-primary">Запишете час →</a>
+      <a href="tel:0887826832" class="btn-outline">Обадете се</a>
+    </div>
+  </div>
+
+  <div class="contacts-map">
+    <iframe
+      class="map-iframe"
+      src="https://www.google.com/maps?q=43.2176209,27.9092189&z=17&hl=bg&output=embed"
+      title="Карта — Барокамера Варна, ул. „Родопи“ №11"
+      allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="map-overlay-card">
+      <strong>Барокамера Варна</strong>
+      <span>ул. "Родопи" №11, Варна</span>
+    </div>
+  </div>
+</div>
+
+<section class="booking" id="zapis">
+  <div class="booking-intro">
+    <span class="section-tag">Записване</span>
+    <h2>Запишете <em>час</em></h2>
+    <p>Оставете име и телефон и посочете удобен ден. Ще ви се обадим, за да потвърдим часа.</p>
+    <p class="booking-phones">Предпочитате телефон? <a href="tel:0887826832">0887 826 832</a> · <a href="tel:0888536147">0888 536 147</a></p>
+  </div>
+
+  <div class="booking-box">
+    <div class="booking-fallback" id="bookingFallback">
+      <p>За записване на час се обадете на</p>
+      <a class="booking-fallback-phone" href="tel:0887826832">0887 826 832</a>
+      <a class="booking-fallback-phone" href="tel:0888536147">0888 536 147</a>
+      <p class="booking-hours">Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm" hidden novalidate>
+      <div class="field">
+        <label for="f-name">Име и фамилия</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required />
+      </div>
+      <div class="field">
+        <label for="f-phone">Телефон</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="08XX XXX XXX" required />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-date">Предпочитан ден</label>
+          <input id="f-date" name="date" type="date" />
+        </div>
+        <div class="field">
+          <label for="f-time">Част от деня</label>
+          <select id="f-time" name="time">
+            <option value="">Без значение</option>
+            <option>Сутрин</option>
+            <option>Обед</option>
+            <option>Следобед</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend>Процедура за</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="who" value="Възрастен" checked /> Възрастен</label>
+          <label class="choice"><input type="radio" name="who" value="Дете" /> Дете</label>
+          <label class="choice"><input type="radio" name="who" value="Курс от 10 процедури" /> Курс от 10</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-note">Бележка <span class="optional">(по желание)</span></label>
+        <textarea id="f-note" name="note" rows="3" maxlength="500"></textarea>
+        <span class="field-hint">Моля, не описвайте здравословното си състояние тук — ще го обсъдим по телефона.</span>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">Уебсайт</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <label class="consent">
+        <input type="checkbox" name="consent" required />
+        <span>Съгласен/на съм данните ми да бъдат използвани само за връзка относно записването. <a href="/poveritelnost" target="_blank">Политика за поверителност</a></span>
+      </label>
+      <div id="turnstileBox"></div>
+      <button type="submit" class="btn-primary booking-submit">Изпрати заявка →</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<div class="entity-section">
+  <div>
+    <div class="entity-name">О-ТЕРАПИ ДЗЗД</div>
+    <div class="entity-sub">Официално наименование на дружеството</div>
+  </div>
+  <a href="/prilozhenie" class="btn-outline">Виж приложение →</a>
+</div>
+
+<footer>
+  <a class="footer-logo" href="/">Барокамера Варна</a>
+  <ul class="footer-links">
+    <li><a href="/">ХБОТ</a></li>
+    <li><a href="/barokamera">Барокамера</a></li>
+    <li><a href="/prilozhenie">Приложение</a></li>
+    <li><a href="/protivopokazania">Противопоказания</a></li>
+    <li><a href="/kontakti">Контакти</a></li>
+  </ul>
+  <div class="footer-info">
+    <a href="tel:0887826832">0887 826 832</a>
+    <a href="tel:0888536147">0888 536 147</a>
+    <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
+    <span>гр. Варна, ул. "Родопи" №11</span>
+    <span>Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</span>
+    <a href="/poveritelnost">Поверителност</a>
+  </div>
+</footer>
+
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  var btn = document.getElementById("scrollTop");
+  window.addEventListener("scroll", function(){ btn.classList.toggle("visible", window.scrollY > 400); });
+</script>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="/" class="">ХБОТ</a></li>
+    <li><a href="/barokamera" class="">Барокамера</a></li>
+    <li><a href="/prilozhenie" class="">Приложение</a></li>
+    <li><a href="/protivopokazania" class="">Противопоказания</a></li>
+    <li><a href="/kontakti" class="nav-cta active">Контакти</a></li>
+  </ul>
+</div>
+<script>
+  var ham = document.getElementById("hamburger");
+  var mob = document.getElementById("mobileMenu");
+  ham.addEventListener("click", function(){
+    ham.classList.toggle("open");
+    mob.classList.toggle("open");
+    document.body.style.overflow = mob.classList.contains("open") ? "hidden" : "";
+  });
+  mob.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      ham.classList.remove("open");
+      mob.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+  });
+</script>
+<script src="/booking.js" defer></script>
+</body>
+</html>

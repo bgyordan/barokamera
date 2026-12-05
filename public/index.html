@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Барокамера Варна — ХБОТ</title>
+  <meta name="description" content="Барокамера Варна — хипербарна кислородна терапия (ХБОТ) на ул. „Родопи“ №11. Многоместна сертифицирана барокамера, процедури за възрастни и деца. Запишете час." />
+  <link rel="canonical" href="https://barokamera-varna.com/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#2a5f8f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bg_BG" />
+  <meta property="og:site_name" content="Барокамера Варна" />
+  <meta property="og:title" content="Барокамера Варна — ХБОТ" />
+  <meta property="og:description" content="Барокамера Варна — хипербарна кислородна терапия (ХБОТ) на ул. „Родопи“ №11. Многоместна сертифицирана барокамера, процедури за възрастни и деца. Запишете час." />
+  <meta property="og:url" content="https://barokamera-varna.com/" />
+  <meta property="og:image" content="https://barokamera-varna.com/images/og.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 5rem;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 1.5rem; }
+    .hero-phones {
+      margin-top: 4rem;
+      display: flex;
+      gap: 2.5rem;
+    }
+    .phone-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .phone-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+    .phone-num { font-family: var(--serif); font-size: 1rem; color: var(--dark); text-decoration: none; }
+    .phone-num:hover { color: var(--accent); }
+    .hero-right {
+      position: relative;
+      background: linear-gradient(135deg, #1a2f45 0%, #2c3e50 50%, #1e3a5f 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 3rem;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('/images/07.jpg') center center / cover no-repeat;
+      opacity: 0.15;
+    }
+
+    /* Animated background bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(127,179,211,0.08);
+      border: 1px solid rgba(127,179,211,0.12);
+      animation: rise linear infinite;
+    }
+    .bubble:nth-child(1)  { width:60px;  height:60px;  left:10%; animation-duration:8s;  animation-delay:0s;   }
+    .bubble:nth-child(2)  { width:20px;  height:20px;  left:25%; animation-duration:6s;  animation-delay:1s;   }
+    .bubble:nth-child(3)  { width:40px;  height:40px;  left:40%; animation-duration:10s; animation-delay:2s;   }
+    .bubble:nth-child(4)  { width:15px;  height:15px;  left:55%; animation-duration:7s;  animation-delay:0.5s; }
+    .bubble:nth-child(5)  { width:50px;  height:50px;  left:70%; animation-duration:9s;  animation-delay:3s;   }
+    .bubble:nth-child(6)  { width:25px;  height:25px;  left:82%; animation-duration:6s;  animation-delay:1.5s; }
+    .bubble:nth-child(7)  { width:35px;  height:35px;  left:15%; animation-duration:11s; animation-delay:4s;   }
+    .bubble:nth-child(8)  { width:18px;  height:18px;  left:60%; animation-duration:8s;  animation-delay:2.5s; }
+
+    @keyframes rise {
+      0%   { bottom: -80px; opacity: 0; transform: translateX(0) scale(1); }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { bottom: 110%; opacity: 0; transform: translateX(20px) scale(1.1); }
+    }
+
+    /* Central content */
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1.5rem; width: 100%;
+    }
+
+    .hero-o2 {
+      font-family: var(--serif);
+      font-size: 7rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      letter-spacing: -0.05em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-pulse {
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(42,95,143,0.2);
+      border: 2px solid rgba(127,179,211,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.3rem;
+      position: relative;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .hero-pulse::before {
+      content: '';
+      position: absolute; inset: -16px;
+      border-radius: 50%;
+      border: 1px solid rgba(127,179,211,0.15);
+      animation: pulse 3s ease-in-out infinite 0.5s;
+    }
+    .hero-pulse::after {
+      content: '';
+      position: absolute; inset: -32px;
+      border-radius: 50%;
+      border: 1px solid rgba(127,179,211,0.08);
+      animation: pulse 3s ease-in-out infinite 1s;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.04); opacity: 0.85; }
+    }
+
+    .pulse-num {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .pulse-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      max-width: 100px;
+      line-height: 1.4;
+    }
+
+    /* Floating stat chips */
+    .hero-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 340px;
+    }
+    .hero-chip {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.75rem;
+      padding: 1rem 1.2rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    .hero-chip:hover { background: rgba(255,255,255,0.12); }
+    .hero-chip-val {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .hero-chip-label {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.4;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--stone);
+      border-bottom: 1px solid var(--stone);
+    }
+    .stat-item {
+      padding: 3rem 4rem;
+      border-right: 1px solid var(--stone);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 3rem; color: var(--dark); line-height: 1; }
+    .stat-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+
+    .what-is {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+    }
+    .what-left {
+      background: #2c3e50;
+      padding: 6rem 5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .what-left .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-bottom: 2rem;
+    }
+    .what-left h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3.2rem);
+      color: var(--white); font-weight: 400; line-height: 1.15; margin-bottom: 2rem;
+    }
+    .what-left h2 em { font-style: italic; color: #7fb3d3; }
+    .what-left p { font-size: 1rem; line-height: 1.9; color: rgba(255,255,255,0.6); max-width: 400px; }
+    .what-right {
+      padding: 5rem 5rem; display: flex; flex-direction: column; justify-content: center; gap: 0; background: var(--off);
+    }
+    .effect-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.8rem 0; border-bottom: 1px solid var(--stone);
+    }
+    .effect-item:first-child { padding-top: 0; }
+    .effect-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .effect-num { font-family: var(--serif); font-size: 1.8rem; color: var(--stone); line-height: 1; flex-shrink: 0; width: 3rem; }
+    .effect-body strong { display: block; font-size: 0.95rem; font-weight: 500; color: var(--dark); margin-bottom: 0.3rem; }
+    .effect-body p { font-size: 0.88rem; line-height: 1.7; color: var(--mid); }
+
+    .benefits { padding: 7rem 5rem; background: var(--white); }
+    .benefits-header { margin-bottom: 3.5rem; }
+    .section-tag { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
+    .benefits-header h2 { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 400; }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px; background: var(--stone); border: 1.5px solid var(--stone);
+    }
+    .benefit-card {
+      background: var(--white); padding: 2.5rem 2rem;
+      transition: background 0.3s; cursor: default;
+    }
+    .benefit-card:hover { background: var(--accent-light); }
+    .benefit-icon { font-size: 1.5rem; margin-bottom: 1.2rem; }
+    .benefit-card h3 { font-size: 0.85rem; font-weight: 500; color: var(--dark); margin-bottom: 0.6rem; }
+    .benefit-card p { font-size: 0.78rem; line-height: 1.7; color: var(--mid); }
+
+    .pricing-section {
+      background: var(--off);
+      padding: 6rem 5rem;
+      border-top: 1px solid var(--stone);
+    }
+    .pricing-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .pricing-left h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 400; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .pricing-left p {
+      font-size: 0.9rem; line-height: 1.8; color: var(--mid); max-width: 360px;
+    }
+    .pricing-cards {
+      display: flex; flex-direction: column; gap: 1px;
+      background: var(--stone);
+      border: 1px solid var(--stone);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .pricing-card {
+      background: var(--white);
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .pricing-card-who {
+      display: flex; flex-direction: column; gap: 0.2rem;
+    }
+    .pricing-card-who strong { font-size: 1rem; font-weight: 500; color: var(--dark); }
+    .pricing-card-who span { font-size: 0.75rem; color: var(--mid); }
+    .pricing-card-price {
+      display: flex; align-items: baseline; gap: 0.5rem; text-align: right;
+    }
+    .pricing-eur {
+      font-family: var(--serif);
+      font-size: 2.2rem; color: var(--dark); line-height: 1;
+    }
+    .pricing-bgn {
+      font-size: 0.85rem; color: var(--mid);
+    }
+    .pricing-note {
+      background: var(--off);
+      padding: 1rem 2.5rem;
+      font-size: 0.7rem; color: var(--mid); line-height: 1.6;
+      border-top: 1px solid var(--stone);
+    }
+
+    .video-section {
+      padding: 6rem 5rem;
+      background: var(--white);
+      border-top: 1px solid var(--stone);
+    }
+    .video-section .section-tag { margin-bottom: 1rem; }
+    .video-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+      font-weight: 400; margin-bottom: 2.5rem;
+    }
+    .video-wrap {
+      max-width: 800px;
+    }
+    .video-wrap video {
+      width: 100%; border-radius: 0.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      display: block;
+    }
+
+    .hero-left > * { animation: fadeUp 0.65s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+    .hero-left > *:nth-child(5) { animation-delay: 0.7s; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 5rem 1.5rem 4rem; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--stone); padding: 2rem 1.5rem; }
+      .what-is { grid-template-columns: 1fr; }
+      .what-left, .what-right { padding: 4rem 1.5rem; }
+      .benefits { padding: 4rem 1.5rem; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pricing-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Барокамера Варна", "legalName": "О-ТЕРАПИ ДЗЗД", "url": "https://barokamera-varna.com/", "image": "https://barokamera-varna.com/images/og.jpg", "telephone": ["+359887826832", "+359888536147"], "email": "o-terapi@mail.bg", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Родопи“ №11", "addressLocality": "Варна", "postalCode": "9000", "addressCountry": "BG"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.2176209, "longitude": 27.9092189}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "14:00"}], "priceRange": "25–30 €"}</script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">Барокамера Варна</a>
+  <ul class="nav-links">
+    <li><a href="/" class="active">ХБОТ</a></li>
+    <li><a href="/barokamera">Барокамера</a></li>
+    <li><a href="/prilozhenie">Приложение</a></li>
+    <li><a href="/protivopokazania">Противопоказания</a></li>
+    <li><a href="/kontakti" class="nav-cta">Контакти</a></li>
+  </ul>
+<button class="hamburger" id="hamburger" aria-label="Меню"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Хипербарна кислородна терапия</span>
+    <h1>Дишайте<br/>дълбоко.<br/><em>Живейте</em><br/>пълноценно.</h1>
+    <p class="hero-sub">Съвременна барокамера във Варна — безболезнена терапия с кислород под налягане за по-бързо възстановяване и по-добро здраве.</p>
+    <div class="hero-actions">
+      <a href="/kontakti#zapis" class="btn-primary">Запишете час →</a>
+      <a href="/prilozhenie" class="btn-outline">Приложение</a>
+    </div>
+    <div class="hero-phones">
+      <div class="phone-item">
+        <span class="phone-label">Телефон</span>
+        <a class="phone-num" href="tel:0887826832">0887 826 832</a>
+      </div>
+      <div class="phone-item">
+        <span class="phone-label">&nbsp;</span>
+        <a class="phone-num" href="tel:0888536147">0888 536 147</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Animated bubbles -->
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="hero-visual">
+      <div class="hero-pulse">
+        <span class="pulse-num">3×</span>
+        <span class="pulse-label">повече кислород</span>
+      </div>
+      <div class="hero-chips">
+        <div class="hero-chip">
+          <div class="hero-chip-val">4+1</div>
+          <div class="hero-chip-label">места в камерата</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-val">8</div>
+          <div class="hero-chip-label">терапевтични ефекта</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-val">0</div>
+          <div class="hero-chip-label">странични ефекти</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-val">EN</div>
+          <div class="hero-chip-label">сертифицирана камера</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">3×</span>
+    <span class="stat-label">Повече кислород в белите дробове</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">8</span>
+    <span class="stat-label">Физиологични терапевтични ефекта</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">0</span>
+    <span class="stat-label">Вредни странични действия</span>
+  </div>
+</div>
+
+<section class="what-is">
+  <div class="what-left">
+    <span class="section-tag">Какво е ХБОТ</span>
+    <h2>Медицина,<br/>основана на<br/><em>кислорода</em></h2>
+    <p>Хипербарната кислородна терапия е метод за приемане на кислород под високо налягане за медицински цели. Провежда се чрез специални апарати наречени барокамери.</p>
+    <p style="margin-top:1.2rem;">ХБОТ не причинява болка, няма вредни странични действия, а лечебните дози кислород са без риск за болния. Терапията има релаксиращ ефект.</p>
+    <p style="margin-top:1.2rem;font-size:0.85rem;">Методът се основава на увеличаване на парциалното налягане на кислород в биологическите тъкани — белите дробове побират до три пъти повече кислород. Значително се увеличава и транспортът на кислород в плазмата.</p>
+  </div>
+  <div class="what-right">
+    <div class="effect-item">
+      <span class="effect-num">01</span>
+      <div class="effect-body">
+        <strong>Възстановителен ефект</strong>
+        <p>Активира биосинтетичните и репаративни (възстановителни) процеси.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">02</span>
+      <div class="effect-body">
+        <strong>Стимулиращ ефект</strong>
+        <p>Регулира функционалната и метаболитна активност на организма.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">03</span>
+      <div class="effect-body">
+        <strong>Детоксичен ефект</strong>
+        <p>Предпазва от образуване на токсични метаболити и активира разрушението им.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">04</span>
+      <div class="effect-body">
+        <strong>Имунокоригиращ ефект</strong>
+        <p>Стимулира активността на имунната система.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">05</span>
+      <div class="effect-body">
+        <strong>Вазомоторен ефект</strong>
+        <p>Подобрява мозъчния кръвоток в зоните на поражение (инсулт). Снижава черепно-мозъчното налягане.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">06</span>
+      <div class="effect-body">
+        <strong>Деблокиращ ефект</strong>
+        <p>Деблокира инактивирания хемоглобин, миоглобин и редица чернодробни ензими.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">07</span>
+      <div class="effect-body">
+        <strong>Фармакодинамичен ефект</strong>
+        <p>Усилва действието на антибактериални и цитостатични средства.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">08</span>
+      <div class="effect-body">
+        <strong>Биоенергичен ефект</strong>
+        <p>Нормализира енергийния баланс на тялото и създава кислороден резерв на организма.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefits-header">
+    <div class="section-tag">За кого е подходяща</div>
+    <h2>Терапията е за всеки</h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">🏃</div>
+      <h3>Спортисти</h3>
+      <p>За по-добра подготовка и пълноценно възстановяване след натоварващи тренировки и състезания.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">✨</div>
+      <h3>Красота & кожа</h3>
+      <p>Подобрява тургора и кръвообращението на кожата без тежки дерматологични интервенции.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🛡️</div>
+      <h3>Имунитет</h3>
+      <p>За всеки, желаещ да подобри своя имунен, хормонален и метаболитен статус.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🩺</div>
+      <h3>Лечебни цели</h3>
+      <p>Прилага се успешно при инсулт, интоксикация и редица хронични заболявания.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <div class="pricing-left">
+      <div class="section-tag">Цени</div>
+      <h2>Цена на<br/>процедура</h2>
+      <p>Продължителност на една сесия — около 60 минути. За оптимален терапевтичен ефект се препоръчва курс от 10 процедури. За повече информация се свържете с нас.</p>
+      <br/>
+      <a href="/kontakti#zapis" class="btn-primary" style="display:inline-flex;width:fit-content;">Запишете час →</a>
+    </div>
+    <div>
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <div class="pricing-card-who">
+            <strong>Възрастни</strong>
+            <span>на процедура</span>
+          </div>
+          <div class="pricing-card-price">
+            <span class="pricing-eur">30 €</span>
+            <span class="pricing-bgn">58.69 лв.</span>
+          </div>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-card-who">
+            <strong>Деца</strong>
+            <span>на процедура</span>
+          </div>
+          <div class="pricing-card-price">
+            <span class="pricing-eur">25 €</span>
+            <span class="pricing-bgn">48.91 лв.</span>
+          </div>
+        </div>
+        <div class="pricing-note">
+          Цените са посочени в евро и левова равностойност съгласно фиксирания курс 1 EUR = 1.95583 BGN
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="video-section">
+  <div class="section-tag">Видео</div>
+  <h2>Вижте барокамерата в действие</h2>
+  <div class="video-wrap">
+    <video controls preload="none" poster="/videos/poster.jpg" controlslist="nodownload">
+      <source src="/videos/ivan--.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <h2>Готови ли сте да направите първата стъпка?</h2>
+  <div class="cta-strip-right">
+    <a href="tel:0887826832" class="btn-white">Обадете се сега</a>
+    <span class="cta-address">📍 гр. Варна, ул. "Родопи" №11</span>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="/">Барокамера Варна</a>
+  <ul class="footer-links">
+    <li><a href="/">ХБОТ</a></li>
+    <li><a href="/barokamera">Барокамера</a></li>
+    <li><a href="/prilozhenie">Приложение</a></li>
+    <li><a href="/protivopokazania">Противопоказания</a></li>
+    <li><a href="/kontakti">Контакти</a></li>
+  </ul>
+  <div class="footer-info">
+    <a href="tel:0887826832">0887 826 832</a>
+    <a href="tel:0888536147">0888 536 147</a>
+    <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
+    <span>гр. Варна, ул. "Родопи" №11</span>
+    <span>Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</span>
+    <a href="/poveritelnost">Поверителност</a>
+  </div>
+</footer>
+
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  var btn = document.getElementById("scrollTop");
+  window.addEventListener("scroll", function(){ btn.classList.toggle("visible", window.scrollY > 400); });
+</script>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="/" class="active">ХБОТ</a></li>
+    <li><a href="/barokamera" class="">Барокамера</a></li>
+    <li><a href="/prilozhenie" class="">Приложение</a></li>
+    <li><a href="/protivopokazania" class="">Противопоказания</a></li>
+    <li><a href="/kontakti" class="nav-cta ">Контакти</a></li>
+  </ul>
+</div>
+<script>
+  var ham = document.getElementById("hamburger");
+  var mob = document.getElementById("mobileMenu");
+  ham.addEventListener("click", function(){
+    ham.classList.toggle("open");
+    mob.classList.toggle("open");
+    document.body.style.overflow = mob.classList.contains("open") ? "hidden" : "";
+  });
+  mob.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      ham.classList.remove("open");
+      mob.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+  });
+</script>
+</body>
+</html>

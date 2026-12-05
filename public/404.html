@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Страницата не е намерена — Барокамера Варна</title>
+  <meta name="description" content="Страницата не е намерена." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://barokamera-varna.com/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#2a5f8f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .legal { max-width: 760px; }
+    .legal h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin: 2.5rem 0 0.8rem; }
+    .legal h2:first-child { margin-top: 0; }
+    .legal p, .legal li { font-size: 0.95rem; line-height: 1.85; color: #4a4640; }
+    .legal ul { padding-left: 1.2rem; margin: 0.5rem 0; }
+    .legal a { color: var(--accent); }
+    .legal .updated { font-size: 0.8rem; color: var(--mid); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">Барокамера Варна</a>
+  <ul class="nav-links">
+    <li><a href="/">ХБОТ</a></li>
+    <li><a href="/barokamera">Барокамера</a></li>
+    <li><a href="/prilozhenie">Приложение</a></li>
+    <li><a href="/protivopokazania">Противопоказания</a></li>
+    <li><a href="/kontakti" class="nav-cta">Контакти</a></li>
+  </ul>
+<button class="hamburger" id="hamburger" aria-label="Меню"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <span class="page-tag fade-up fade-up-1">Грешка 404</span>
+    <h1 class="fade-up fade-up-2">Няма такава страница</h1>
+  </div>
+</div>
+
+<div class="content-wrap">
+  <div class="legal">
+    <p>Страницата, която търсите, не съществува или е преместена.</p>
+    <p style="margin-top:2rem;"><a href="/" class="btn-primary" style="color:#fff;text-decoration:none;">Към началната страница →</a></p>
+  </div>
+</div>
+
+<footer>
+  <a class="footer-logo" href="/">Барокамера Варна</a>
+  <ul class="footer-links">
+    <li><a href="/">ХБОТ</a></li>
+    <li><a href="/barokamera">Барокамера</a></li>
+    <li><a href="/prilozhenie">Приложение</a></li>
+    <li><a href="/protivopokazania">Противопоказания</a></li>
+    <li><a href="/kontakti">Контакти</a></li>
+  </ul>
+  <div class="footer-info">
+    <a href="tel:0887826832">0887 826 832</a>
+    <a href="tel:0888536147">0888 536 147</a>
+    <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
+    <span>гр. Варна, ул. "Родопи" №11</span>
+    <span>Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</span>
+    <a href="/poveritelnost">Поверителност</a>
+  </div>
+</footer>
+
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  var btn = document.getElementById("scrollTop");
+  window.addEventListener("scroll", function(){ btn.classList.toggle("visible", window.scrollY > 400); });
+</script>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="/" class="">ХБОТ</a></li>
+    <li><a href="/barokamera" class="">Барокамера</a></li>
+    <li><a href="/prilozhenie" class="">Приложение</a></li>
+    <li><a href="/protivopokazania" class="">Противопоказания</a></li>
+    <li><a href="/kontakti" class="nav-cta ">Контакти</a></li>
+  </ul>
+</div>
+<script>
+  var ham = document.getElementById("hamburger");
+  var mob = document.getElementById("mobileMenu");
+  ham.addEventListener("click", function(){
+    ham.classList.toggle("open");
+    mob.classList.toggle("open");
+    document.body.style.overflow = mob.classList.contains("open") ? "hidden" : "";
+  });
+  mob.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      ham.classList.remove("open");
+      mob.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+  });
+</script>
+</body>
+</html>
