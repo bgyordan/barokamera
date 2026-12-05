@@ -15,9 +15,7 @@
   <meta property="og:description" content="Контакти на Барокамера Варна — ул. „Родопи“ №11, тел. 0887 826 832, 0888 536 147, o-terapi@mail.bg. Работно време, цени и записване на час." />
   <meta property="og:url" content="https://barokamera-varna.com/kontakti" />
   <meta property="og:image" content="https://barokamera-varna.com/images/og.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
   <style>
     .contacts-layout {
@@ -68,6 +66,24 @@
     .map-iframe {
       width: 100%; height: 100%; min-height: 500px; border: none;
     }
+    .map-placeholder {
+      width: 100%; height: 100%; min-height: 500px; display: flex; align-items: center; justify-content: center;
+      background-color: #eef1f3;
+      background-image:
+        linear-gradient(rgba(42,95,143,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(42,95,143,0.07) 1px, transparent 1px),
+        radial-gradient(circle at 50% 44%, rgba(42,95,143,0.10) 0 110px, transparent 111px);
+      background-size: 40px 40px, 40px 40px, 100% 100%;
+    }
+    .map-ph-inner { text-align: center; padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; color: var(--accent); }
+    .map-ph-title { font-family: var(--serif); font-size: 1.4rem; color: var(--dark); }
+    .map-ph-note { font-size: 0.82rem; color: var(--mid); max-width: 280px; line-height: 1.6; }
+    .map-ph-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 0.6rem; }
+    .map-ph-btn { border: none; cursor: pointer; font-family: inherit; }
+    .map-ph-actions .btn-outline { background: var(--white); color: var(--dark); }
+    .contacts-map .map-overlay-card { display: none; }
+    .contacts-map.map-on .map-overlay-card { display: block; }
+
     .map-overlay-card {
       position: absolute;
       bottom: 2rem; left: 2rem;
@@ -166,7 +182,7 @@
 <body>
 
 <nav>
-  <a class="nav-logo" href="/">Барокамера Варна</a>
+  <a class="nav-logo" href="/"><svg class="nav-mark" aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="13" cy="19.5" r="4.6" fill="currentColor" opacity=".9"/><circle cx="20.2" cy="11.8" r="2.7" fill="currentColor" opacity=".6"/><circle cx="21.6" cy="19.8" r="1.6" fill="currentColor" opacity=".45"/></svg><span class="nav-logo-text"><span class="nav-logo-name">Барокамера Варна</span><span class="nav-logo-sub">ХБОТ · ул. „Родопи“ 11</span></span></a>
   <ul class="nav-links">
     <li><a href="/">ХБОТ</a></li>
     <li><a href="/barokamera">Барокамера</a></li>
@@ -234,13 +250,17 @@
   </div>
 
   <div class="contacts-map">
-    <iframe
-      class="map-iframe"
-      src="https://www.google.com/maps?q=43.2176209,27.9092189&z=17&hl=bg&output=embed"
-      title="Карта — Барокамера Варна, ул. „Родопи“ №11"
-      allowfullscreen="" loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+    <div class="map-placeholder" id="mapPlaceholder" data-src="https://www.google.com/maps?q=43.2176209,27.9092189&z=17&hl=bg&output=embed">
+      <div class="map-ph-inner">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <p class="map-ph-title">ул. „Родопи“ №11, Варна</p>
+        <p class="map-ph-note">Картата се зарежда от Google Maps едва след натискане.</p>
+        <div class="map-ph-actions">
+          <button type="button" class="btn-primary map-ph-btn" id="mapLoad">Покажи картата</button>
+          <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=43.2176209%2C27.9092189" target="_blank" rel="noopener">Отвори в Google Maps</a>
+        </div>
+      </div>
+    </div>
     <div class="map-overlay-card">
       <strong>Барокамера Варна</strong>
       <span>ул. "Родопи" №11, Варна</span>
@@ -342,7 +362,7 @@
     <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
     <span>гр. Варна, ул. "Родопи" №11</span>
     <span>Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</span>
-    <a href="/poveritelnost">Поверителност</a>
+    <a href="/poveritelnost">Поверителност и бисквитки</a>
   </div>
 </footer>
 
@@ -356,7 +376,9 @@
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
   var btn = document.getElementById("scrollTop");
-  window.addEventListener("scroll", function(){ btn.classList.toggle("visible", window.scrollY > 400); });
+  var topNav = document.querySelector("nav");
+  function onScroll(){ btn.classList.toggle("visible", window.scrollY > 400); topNav.classList.toggle("scrolled", window.scrollY > 10); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 </script>
 
 <div class="mobile-menu" id="mobileMenu">
@@ -367,6 +389,12 @@
     <li><a href="/protivopokazania" class="">Противопоказания</a></li>
     <li><a href="/kontakti" class="nav-cta active">Контакти</a></li>
   </ul>
+  <div class="mobile-menu-contact">
+    <a href="tel:0887826832">0887 826 832</a>
+    <a href="tel:0888536147">0888 536 147</a>
+    <a class="viber-link" href="viber://chat?number=%2B359888536147">Viber</a>
+    <span>Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</span>
+  </div>
 </div>
 <script>
   var ham = document.getElementById("hamburger");
@@ -383,6 +411,18 @@
       document.body.style.overflow = "";
     });
   });
+</script>
+<script>
+  (function(){
+    var ph=document.getElementById("mapPlaceholder"), b=document.getElementById("mapLoad");
+    if(!ph||!b) return;
+    b.addEventListener("click", function(){
+      var f=document.createElement("iframe");
+      f.className="map-iframe"; f.src=ph.getAttribute("data-src"); f.loading="lazy";
+      f.title="Карта — Барокамера Варна, ул. „Родопи“ №11"; f.referrerPolicy="no-referrer-when-downgrade"; f.allowFullscreen=true;
+      ph.replaceWith(f); f.parentNode.classList.add("map-on");
+    });
+  })();
 </script>
 <script src="/booking.js" defer></script>
 </body>
