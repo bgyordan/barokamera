@@ -4,7 +4,7 @@
   --white: #ffffff;
   --off: #f7f6f3;
   --stone: #e8e4de;
-  --mid: #9e9890;
+  --mid: #6f6961;
   --dark: #1c1a17;
   --accent: #2a5f8f;
   --accent-light: #ddeaf5;
@@ -18,7 +18,7 @@ body {
   font-family: var(--sans);
   background: var(--white);
   color: var(--dark);
-  font-weight: 300;
+  font-weight: 400;
   overflow-x: hidden;
 }
 
@@ -227,11 +227,11 @@ footer {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.72);
   text-decoration: none;
   transition: color 0.2s;
 }
-.footer-links a:hover { color: rgba(255,255,255,0.75); }
+.footer-links a:hover { color: #fff; }
 
 .footer-info {
   display: flex;
@@ -242,7 +242,7 @@ footer {
 
 .footer-info a, .footer-info span {
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.78);
   text-decoration: none;
 }
 .footer-info a:hover { color: var(--white); }
@@ -327,7 +327,7 @@ footer {
 
 .cta-address {
   font-size: 0.78rem;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.85);
   text-align: center;
 }
 
