@@ -1,30 +1,34 @@
 // Worker за barokamera-varna.com
 // Статичните страници се сервират от public/ (assets). Тук минават само заявките към /api/*.
 //
-// Настройки (Cloudflare → Workers → barokamera → Settings → Variables and Secrets).
-// Формата се показва на сайта само ако е настроен поне един канал:
-//   Имейл (Resend):  RESEND_API_KEY   (Secret)
-//                    MAIL_TO          (по подразбиране o-terapi@mail.bg)
-//                    MAIL_FROM        (по подразбиране „Барокамера Варна <zapis@barokamera-varna.com>“)
-//   Telegram:        TELEGRAM_BOT_TOKEN (Secret), TELEGRAM_CHAT_ID
-//   Защита от спам:  TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY (Secret) — по желание
+// Формата „Запишете час“ праща имейл през Cloudflare Email Routing (binding MAIL в wrangler.jsonc)
+// до CONTACT_TO (o-terapi@mail.bg — трябва да е потвърден в Email Routing → Destination addresses).
+// Формата се показва на сайта едва когато в таблото на Worker-а има променлива FORM_ENABLED = 1.
+//
+// Защита от спам (както при assyst.bg): скрито поле-капан, проверка за твърде бързо изпращане,
+// филтър за линкове и Cloudflare Turnstile (TURNSTILE_SITE_KEY + Secret TURNSTILE_SECRET).
 
+import { EmailMessage } from "cloudflare:email";
+
+const SITE = "barokamera-varna.com";
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
-
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: JSON_HEADERS });
 
-const hasEmail = (env) => Boolean(env.RESEND_API_KEY);
-const hasTelegram = (env) => Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
+const formReady = (env) => Boolean(env.MAIL && env.CONTACT_TO && env.CONTACT_FROM && String(env.FORM_ENABLED) === "1");
+const turnstileOn = (env) => Boolean(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Един адрес за всичко: www → без www.
+    if (url.hostname === `www.${SITE}`) {
+      url.hostname = SITE;
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (url.pathname === "/api/config" && request.method === "GET") {
-      return json({
-        form: hasEmail(env) || hasTelegram(env),
-        turnstileSiteKey: env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY ? env.TURNSTILE_SITE_KEY : null,
-      });
+      return json({ form: formReady(env), turnstileSiteKey: turnstileOn(env) ? env.TURNSTILE_SITE_KEY : null });
     }
 
     if (url.pathname === "/api/zapis") {
@@ -38,12 +42,41 @@ export default {
   },
 };
 
-const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, max);
+const clean = (v, max) =>
+  String(v ?? "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+    .trim()
+    .slice(0, max);
+
+function looksLikeSpam(text) {
+  const links = (text.match(/https?:\/\/|www\./gi) || []).length;
+  if (links > 1) return true;
+  if (/\[url[=\]]|<a\s+href/i.test(text)) return true;
+  // Линк в съобщение без нито една кирилска буква почти винаги е спам на български сайт.
+  if (links > 0 && !/[Ѐ-ӿ]/.test(text)) return true;
+  return false;
+}
+
+async function turnstileOk(secret, token, request) {
+  if (typeof token !== "string" || !token) return false;
+  const body = new FormData();
+  body.append("secret", secret);
+  body.append("response", token);
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) body.append("remoteip", ip);
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const j = await r.json();
+    return j.success === true;
+  } catch {
+    return true; // Turnstile не отговаря: не спираме истинските хора, другите проверки остават.
+  }
+}
 
 async function handleBooking(request, env) {
-  if (!hasEmail(env) && !hasTelegram(env)) return json({ ok: false, error: "not_configured" }, 503);
+  if (!formReady(env)) return json({ ok: false, error: "not_configured" }, 503);
 
-  const origin = request.headers.get("origin");
+  const origin = request.headers.get("Origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false, error: "origin" }, 403);
 
   let body;
@@ -53,11 +86,12 @@ async function handleBooking(request, env) {
     return json({ ok: false, error: "bad_json" }, 400);
   }
 
-  // Капан за ботове: скрито поле и твърде бързо попълване → „успех“ без изпращане.
-  if (clean(body.website, 100) || Number(body.elapsed) < 2500) return json({ ok: true });
+  // Ботовете получават фалшиво „ок“, за да не разберат какво ги е спряло.
+  if (clean(body.website, 100)) return json({ ok: true }); // капан
+  if (!(Number(body.elapsed) >= 3000)) return json({ ok: true }); // по-бързо от човек или без скрипта на страницата
 
   const data = {
-    name: clean(body.name, 80),
+    name: clean(body.name, 80).replace(/\n/g, " "),
     phone: clean(body.phone, 20),
     date: /^\d{4}-\d{2}-\d{2}$/.test(body.date || "") ? body.date : "",
     time: ["Сутрин", "Обед", "Следобед"].includes(body.time) ? body.time : "Без значение",
@@ -67,21 +101,15 @@ async function handleBooking(request, env) {
   if (data.name.length < 2 || !/^[+0-9][0-9 ()\-]{6,19}$/.test(data.phone)) {
     return json({ ok: false, error: "invalid" }, 400);
   }
+  if (looksLikeSpam(`${data.name} ${data.note}`)) return json({ ok: true });
 
-  if (env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY) {
-    const form = new FormData();
-    form.append("secret", env.TURNSTILE_SECRET_KEY);
-    form.append("response", clean(body.token, 2048));
-    const ip = request.headers.get("cf-connecting-ip");
-    if (ip) form.append("remoteip", ip);
-    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
-    const v = await r.json().catch(() => ({}));
-    if (!v.success) return json({ ok: false, error: "captcha" }, 400);
+  if (turnstileOn(env) && !(await turnstileOk(env.TURNSTILE_SECRET, body.token, request))) {
+    return json({ ok: false, error: "captcha" }, 403);
   }
 
   const dateBg = data.date ? data.date.split("-").reverse().join(".") : "без значение";
-  const lines = [
-    "Нова заявка за час — barokamera-varna.com",
+  const text = [
+    "Нова заявка за час от сайта barokamera-varna.com",
     "",
     `Име: ${data.name}`,
     `Телефон: ${data.phone}`,
@@ -91,38 +119,48 @@ async function handleBooking(request, env) {
     data.note ? `Бележка: ${data.note}` : null,
     "",
     `Изпратена: ${new Date().toLocaleString("bg-BG", { timeZone: "Europe/Sofia" })}`,
-  ].filter((l) => l !== null);
-  const text = lines.join("\n");
+  ]
+    .filter((l) => l !== null)
+    .join("\r\n");
 
-  const jobs = [];
-  if (hasEmail(env)) jobs.push(sendEmail(env, data, text));
-  if (hasTelegram(env)) jobs.push(sendTelegram(env, text));
-  const results = await Promise.allSettled(jobs);
-  const sent = results.some((r) => r.status === "fulfilled");
-  results.filter((r) => r.status === "rejected").forEach((r) => console.error("send failed:", r.reason?.message || r.reason));
-
-  return sent ? json({ ok: true }) : json({ ok: false, error: "send_failed" }, 502);
-}
-
-async function sendEmail(env, data, text) {
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      from: env.MAIL_FROM || "Барокамера Варна <zapis@barokamera-varna.com>",
-      to: (env.MAIL_TO || "o-terapi@mail.bg").split(",").map((s) => s.trim()).filter(Boolean),
+  try {
+    const raw = buildMime({
+      from: env.CONTACT_FROM,
+      fromName: "Сайт barokamera-varna.com",
+      to: env.CONTACT_TO,
       subject: `Заявка за час: ${data.name}, ${data.phone}`,
       text,
-    }),
-  });
-  if (!r.ok) throw new Error(`resend ${r.status}: ${await r.text()}`);
+    });
+    await env.MAIL.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, raw));
+  } catch (e) {
+    console.error("send failed:", e && e.message ? e.message : e);
+    return json({ ok: false, error: "send_failed" }, 502);
+  }
+  return json({ ok: true });
 }
 
-async function sendTelegram(env, text) {
-  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
-  });
-  if (!r.ok) throw new Error(`telegram ${r.status}: ${await r.text()}`);
+// Просто текстово писмо в UTF-8 (без външни библиотеки).
+function b64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+const encWord = (s) => `=?UTF-8?B?${b64(s)}?=`;
+
+function buildMime({ from, fromName, to, subject, text }) {
+  const body = b64(text).replace(/.{1,76}/g, "$&\r\n");
+  const host = from.split("@")[1] || SITE;
+  return [
+    `From: ${encWord(fromName)} <${from}>`,
+    `To: <${to}>`,
+    `Subject: ${encWord(subject)}`,
+    `Date: ${new Date().toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@${host}>`,
+    "MIME-Version: 1.0",
+    'Content-Type: text/plain; charset="UTF-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    body,
+  ].join("\r\n");
 }
