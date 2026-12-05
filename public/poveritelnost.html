@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Поверителност — Барокамера Варна</title>
-  <meta name="description" content="Политика за поверителност на Барокамера Варна (О-ТЕРАПИ ДЗЗД) — какви данни събираме чрез формата за записване и как ги използваме." />
+  <title>Поверителност и бисквитки — Барокамера Варна</title>
+  <meta name="description" content="Политика за поверителност и бисквитки на Барокамера Варна (О-ТЕРАПИ ДЗЗД) — какви данни събираме чрез формата за записване и как ги използваме." />
   <link rel="canonical" href="https://barokamera-varna.com/poveritelnost" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="theme-color" content="#2a5f8f" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
   <style>
     .legal { max-width: 760px; }
@@ -25,7 +23,7 @@
 <body>
 
 <nav>
-  <a class="nav-logo" href="/">Барокамера Варна</a>
+  <a class="nav-logo" href="/"><svg class="nav-mark" aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="13" cy="19.5" r="4.6" fill="currentColor" opacity=".9"/><circle cx="20.2" cy="11.8" r="2.7" fill="currentColor" opacity=".6"/><circle cx="21.6" cy="19.8" r="1.6" fill="currentColor" opacity=".45"/></svg><span class="nav-logo-text"><span class="nav-logo-name">Барокамера Варна</span><span class="nav-logo-sub">ХБОТ · ул. „Родопи“ 11</span></span></a>
   <ul class="nav-links">
     <li><a href="/">ХБОТ</a></li>
     <li><a href="/barokamera">Барокамера</a></li>
@@ -39,7 +37,7 @@
 <div class="page-header">
   <div class="page-header-inner">
     <span class="page-tag fade-up fade-up-1">Лични данни</span>
-    <h1 class="fade-up fade-up-2">Поверителност</h1>
+    <h1 class="fade-up fade-up-2">Поверителност и бисквитки</h1>
   </div>
 </div>
 
@@ -64,13 +62,21 @@
     <h2>Колко време ги пазим</h2>
     <p>Заявката се пази до уговарянето на часа и не повече от 6 месеца след това, освен ако закон не изисква друго.</p>
 
+    <h2>Бисквитки</h2>
+    <p>Сайтът <strong>не използва бисквитки</strong> за реклама, анализ или проследяване на посетителите и затова не показва банер за съгласие.</p>
+    <ul>
+      <li><strong>Защита на формата.</strong> При изпращане на заявка се използва Cloudflare Turnstile — проверка, че подателят не е робот. Тя е строго необходима за сигурността на формата и не служи за проследяване.</li>
+      <li><strong>Карта.</strong> Картата на Google Maps на страница „Контакти“ се зарежда <strong>само ако натиснете „Покажи картата“</strong>. Тогава Google може да постави свои бисквитки съгласно своята <a href="https://policies.google.com/privacy?hl=bg" target="_blank" rel="noopener">политика за поверителност</a>.</li>
+      <li><strong>Шрифтове и видео</strong> се зареждат от самия сайт, без външни услуги.</li>
+    </ul>
+
     <h2>Технически доставчици</h2>
-    <p>Сайтът се обслужва от Cloudflare. Заявката от формата се доставя до нас по имейл. Сайтът не използва рекламни бисквитки и не проследява посетителите. Картата на страница „Контакти“ се зарежда от Google Maps.</p>
+    <p>Сайтът се обслужва от Cloudflare (хостинг, защита и доставка на заявките от формата по имейл). Cloudflare обработва техническа информация като IP адрес, необходима за работата и сигурността на сайта.</p>
 
     <h2>Вашите права</h2>
     <p>Можете по всяко време да оттеглите съгласието си, да поискате достъп до данните си, тяхната корекция или изтриване, като ни пишете на <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>. Имате право на жалба до Комисията за защита на личните данни (<a href="https://www.cpdp.bg" target="_blank" rel="noopener">www.cpdp.bg</a>).</p>
 
-    <p class="updated">Последна актуализация: декември 2026 г.</p>
+    <p class="updated">Последна актуализация: 5 декември 2026 г.</p>
   </div>
 </div>
 
@@ -90,7 +96,7 @@
     <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
     <span>гр. Варна, ул. "Родопи" №11</span>
     <span>Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</span>
-    <a href="/poveritelnost">Поверителност</a>
+    <a href="/poveritelnost">Поверителност и бисквитки</a>
   </div>
 </footer>
 
@@ -104,7 +110,9 @@
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
   var btn = document.getElementById("scrollTop");
-  window.addEventListener("scroll", function(){ btn.classList.toggle("visible", window.scrollY > 400); });
+  var topNav = document.querySelector("nav");
+  function onScroll(){ btn.classList.toggle("visible", window.scrollY > 400); topNav.classList.toggle("scrolled", window.scrollY > 10); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 </script>
 
 <div class="mobile-menu" id="mobileMenu">
@@ -115,6 +123,12 @@
     <li><a href="/protivopokazania" class="">Противопоказания</a></li>
     <li><a href="/kontakti" class="nav-cta ">Контакти</a></li>
   </ul>
+  <div class="mobile-menu-contact">
+    <a href="tel:0887826832">0887 826 832</a>
+    <a href="tel:0888536147">0888 536 147</a>
+    <a class="viber-link" href="viber://chat?number=%2B359888536147">Viber</a>
+    <span>Пон–Пет 9:00–18:00 · Съб–Нед 10:00–14:00</span>
+  </div>
 </div>
 <script>
   var ham = document.getElementById("hamburger");
