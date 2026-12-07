@@ -419,21 +419,23 @@ a[href^="tel:"] { white-space: nowrap; }
 .mobile-cta { display: none; }
 @media (max-width: 900px) {
   .mobile-cta {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
-    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
     background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
     border-top: 1px solid var(--stone);
   }
   .mobile-cta a {
-    display: flex; align-items: center; justify-content: center; gap: 0.35rem;
-    padding: 0.7rem 0.4rem; border-radius: 2rem; text-decoration: none;
-    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 0; overflow: hidden;
+    padding: 12px 4px; border-radius: 2rem; text-decoration: none;
+    font-size: min(0.8rem, 3.5vw); font-weight: 500; letter-spacing: 0.02em; white-space: nowrap;
     background: var(--dark); color: var(--white);
   }
   .mobile-cta a.mc-viber { background: #7360f2; }
   .mobile-cta a.mc-book { background: var(--accent); }
   .mobile-cta svg { flex-shrink: 0; }
+  .mobile-cta span { overflow: hidden; text-overflow: ellipsis; }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .scroll-top { bottom: calc(80px + env(safe-area-inset-bottom)); right: 1rem; }
   .mobile-menu { z-index: 99; }
@@ -472,3 +474,17 @@ a[href^="tel:"] { white-space: nowrap; }
   margin-bottom: 1.4rem; flex-shrink: 0;
 }
 @media (prefers-reduced-motion: reduce) { .soft-card, .soft-card:hover { transition: none; transform: none; } }
+
+/* Тесни телефони и по-едър шрифт от настройките: нищо да не излиза встрани */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+h1, h2, h3 { overflow-wrap: break-word; }
+@media (max-width: 900px) {
+  .hero > *, .contacts-layout > *, .booking > *, .what-is > *, .pricing-inner > *,
+  .contra-layout > *, [class*="-grid"] > *, .soft-card > div, .effect-body { min-width: 0; }
+  p, li, strong, .soft-card h3 { overflow-wrap: break-word; }
+}
+@media (max-width: 600px) {
+  body .hero h1 { font-size: min(3rem, 13vw); }
+  body .contact-block-value:not(.small) { font-size: min(1.4rem, 7.5vw); }
+}
