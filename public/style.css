@@ -504,3 +504,23 @@ h1, h2, h3 { overflow-wrap: break-word; }
   .nav-links a { letter-spacing: 0.05em; white-space: nowrap; }
 }
 @media (max-width: 900px) { html[lang="en"] .nav-logo-name { font-size: 1rem; } }
+
+/* ЛЕКИ ЕФЕКТИ (effects.js) */
+.rv { opacity: 0; }
+.rv.rv-in { animation: fadeUp 0.6s ease both; }
+.cta-strip { position: relative; overflow: hidden; }
+.cta-strip > :not(.cta-bubbles) { position: relative; z-index: 1; }
+.cta-bubbles { position: absolute; inset: 0; pointer-events: none; }
+.cta-bubbles i {
+  position: absolute; top: 100%; border-radius: 50%;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+  animation: ctaRise linear infinite; animation-play-state: paused;
+}
+.cta-bubbles.on i { animation-play-state: running; }
+@keyframes ctaRise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 0.7; }
+  100% { transform: translate(16px, -520px); opacity: 0; }
+}
+@media print { .rv { opacity: 1; } }
