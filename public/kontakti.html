@@ -6,10 +6,14 @@
   <title>Контакти — Барокамера Варна</title>
   <meta name="description" content="Контакти на Барокамера Варна — ул. „Родопи“ №11, тел. 0887 826 832, 0888 536 147, o-terapi@mail.bg. Работно време, цени и записване на час." />
   <link rel="canonical" href="https://barokamera-varna.com/kontakti" />
+  <link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/kontakti" />
+  <link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/contact" />
+  <link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/contact" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="theme-color" content="#2a5f8f" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="bg_BG" />
+  <meta property="og:locale:alternate" content="en_GB" />
   <meta property="og:site_name" content="Барокамера Варна" />
   <meta property="og:title" content="Контакти — Барокамера Варна" />
   <meta property="og:description" content="Контакти на Барокамера Варна — ул. „Родопи“ №11, тел. 0887 826 832, 0888 536 147, o-terapi@mail.bg. Работно време, цени и записване на час." />
@@ -53,9 +57,6 @@
     .price-who { font-size: 0.8rem; font-weight: 500; color: var(--dark); }
     .price-amounts { display: flex; align-items: baseline; gap: 0.6rem; }
     .price-eur { font-family: var(--serif); font-size: 1.8rem; color: var(--dark); line-height: 1; }
-    .price-sep { font-size: 0.75rem; color: #c4bcb1; }
-    .price-bgn { font-size: 1rem; color: var(--mid); font-weight: 300; }
-    .price-note { font-size: 0.75rem; color: var(--mid); padding: 0.8rem 2rem; background: var(--white); border-top: 1px solid var(--stone); line-height: 1.5; }
 
     .contacts-map {
       background: var(--off);
@@ -190,6 +191,7 @@
     <li><a href="/protivopokazania">Противопоказания</a></li>
     <li><a href="/kontakti" class="nav-cta active">Контакти</a></li>
   </ul>
+<a class="lang-switch" href="/en/contact" hreflang="en" lang="en" aria-label="English">EN</a>
 <button class="hamburger" id="hamburger" aria-label="Меню"><span></span><span></span><span></span></button>
 </nav>
 
@@ -228,19 +230,14 @@
           <span class="price-who">Възрастни</span>
           <div class="price-amounts">
             <span class="price-eur">30 €</span>
-            <span class="price-sep">/</span>
-            <span class="price-bgn">58.69 лв.</span>
           </div>
         </div>
         <div class="price-item">
           <span class="price-who">Деца</span>
           <div class="price-amounts">
             <span class="price-eur">25 €</span>
-            <span class="price-sep">/</span>
-            <span class="price-bgn">48.91 лв.</span>
           </div>
         </div>
-        <div class="price-note">Цените са посочени в евро и левова равностойност съгласно фиксирания курс 1 EUR = 1.95583 BGN</div>
       </div>
     </div>
     <div class="contact-actions">
@@ -425,5 +422,6 @@
   })();
 </script>
 <script src="/booking.js" defer></script>
+<script src="/effects.js" defer></script>
 </body>
 </html>

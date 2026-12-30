@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyperbaric Chamber Varna — Oxygen Therapy (HBOT)</title>
+  <meta name="description" content="Hyperbaric oxygen therapy (HBOT) in Varna, Bulgaria — 11 Rodopi St. Certified multiplace hyperbaric chamber, sessions for adults and children. Book a visit." />
+  <link rel="canonical" href="https://barokamera-varna.com/en/" />
+  <link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/" />
+  <link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#2a5f8f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="bg_BG" />
+  <meta property="og:site_name" content="Hyperbaric Chamber Varna" />
+  <meta property="og:title" content="Hyperbaric Chamber Varna — Oxygen Therapy (HBOT)" />
+  <meta property="og:description" content="Hyperbaric oxygen therapy (HBOT) in Varna, Bulgaria — 11 Rodopi St. Certified multiplace hyperbaric chamber, sessions for adults and children. Book a visit." />
+  <meta property="og:url" content="https://barokamera-varna.com/en/" />
+  <meta property="og:image" content="https://barokamera-varna.com/images/og.jpg" />
+  <link rel="preload" href="/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 5rem;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .hero-actions a { white-space: nowrap; }
+    .hero-phones {
+      margin-top: 4rem;
+      display: flex;
+      gap: 2.5rem;
+    }
+    .phone-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .phone-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+    .phone-num { font-family: var(--serif); font-size: 1rem; color: var(--dark); text-decoration: none; }
+    .phone-num:hover { color: var(--accent); }
+    .phone-item .viber-link { margin-top: 0.4rem; }
+    .btn-viber { background: #7360f2 !important; color: #fff !important; }
+    .hero-right {
+      position: relative;
+      background: linear-gradient(135deg, #1a2f45 0%, #2c3e50 50%, #1e3a5f 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 3rem;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('/images/07.jpg') center center / cover no-repeat;
+      opacity: 0.15;
+    }
+
+    /* Animated background bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(127,179,211,0.08);
+      border: 1px solid rgba(127,179,211,0.12);
+      animation: rise linear infinite;
+    }
+    .bubble:nth-child(1)  { width:60px;  height:60px;  left:10%; animation-duration:8s;  animation-delay:0s;   }
+    .bubble:nth-child(2)  { width:20px;  height:20px;  left:25%; animation-duration:6s;  animation-delay:1s;   }
+    .bubble:nth-child(3)  { width:40px;  height:40px;  left:40%; animation-duration:10s; animation-delay:2s;   }
+    .bubble:nth-child(4)  { width:15px;  height:15px;  left:55%; animation-duration:7s;  animation-delay:0.5s; }
+    .bubble:nth-child(5)  { width:50px;  height:50px;  left:70%; animation-duration:9s;  animation-delay:3s;   }
+    .bubble:nth-child(6)  { width:25px;  height:25px;  left:82%; animation-duration:6s;  animation-delay:1.5s; }
+    .bubble:nth-child(7)  { width:35px;  height:35px;  left:15%; animation-duration:11s; animation-delay:4s;   }
+    .bubble:nth-child(8)  { width:18px;  height:18px;  left:60%; animation-duration:8s;  animation-delay:2.5s; }
+
+    @keyframes rise {
+      0%   { bottom: -80px; opacity: 0; transform: translateX(0) scale(1); }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { bottom: 110%; opacity: 0; transform: translateX(20px) scale(1.1); }
+    }
+
+    /* Central content */
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1.5rem; width: 100%;
+    }
+
+    .hero-o2 {
+      font-family: var(--serif);
+      font-size: 7rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      letter-spacing: -0.05em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-pulse {
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(42,95,143,0.2);
+      border: 2px solid rgba(127,179,211,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.3rem;
+      position: relative;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .hero-pulse::before {
+      content: '';
+      position: absolute; inset: -16px;
+      border-radius: 50%;
+      border: 1px solid rgba(127,179,211,0.15);
+      animation: pulse 3s ease-in-out infinite 0.5s;
+    }
+    .hero-pulse::after {
+      content: '';
+      position: absolute; inset: -32px;
+      border-radius: 50%;
+      border: 1px solid rgba(127,179,211,0.08);
+      animation: pulse 3s ease-in-out infinite 1s;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.04); opacity: 0.85; }
+    }
+
+    .pulse-num {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .pulse-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      max-width: 100px;
+      line-height: 1.4;
+    }
+
+    /* Floating stat chips */
+    .hero-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 340px;
+    }
+    .hero-chip {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.75rem;
+      padding: 1rem 1.2rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    .hero-chip:hover { background: rgba(255,255,255,0.12); }
+    .hero-chip-val {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .hero-chip-label {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.4;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--stone);
+      border-bottom: 1px solid var(--stone);
+    }
+    .stat-item {
+      padding: 3rem 4rem;
+      border-right: 1px solid var(--stone);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 3rem; color: var(--dark); line-height: 1; }
+    .stat-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+
+    .what-is {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+    }
+    .what-left {
+      background: #2c3e50;
+      padding: 6rem 5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .what-left .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 2rem;
+    }
+    .what-left h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3.2rem);
+      color: var(--white); font-weight: 400; line-height: 1.15; margin-bottom: 2rem;
+    }
+    .what-left h2 em { font-style: italic; color: #7fb3d3; }
+    .what-left p { font-size: 1rem; line-height: 1.9; color: rgba(255,255,255,0.82); max-width: 400px; }
+    .what-right {
+      padding: 5rem 5rem; display: flex; flex-direction: column; justify-content: center; gap: 0; background: var(--off);
+    }
+    .effect-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.8rem 0; border-bottom: 1px solid var(--stone);
+    }
+    .effect-item:first-child { padding-top: 0; }
+    .effect-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .effect-num { font-family: var(--serif); font-size: 1.8rem; color: #c4bcb1; line-height: 1; flex-shrink: 0; width: 3rem; }
+    .effect-body strong { display: block; font-size: 0.95rem; font-weight: 500; color: var(--dark); margin-bottom: 0.3rem; }
+    .effect-body p { font-size: 0.88rem; line-height: 1.7; color: var(--mid); }
+
+    .benefits { padding: 7rem 5rem; background: var(--white); }
+    .benefits-header { margin-bottom: 3.5rem; }
+    .section-tag { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; }
+    .benefits-header h2 { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 400; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .benefit-card { padding: 2.2rem 1.9rem; cursor: default; }
+    .benefit-card h3 { font-size: 1rem; font-weight: 500; color: var(--dark); margin-bottom: 0.6rem; }
+    .benefit-card p { font-size: 0.86rem; line-height: 1.7; color: var(--mid); }
+
+    .pricing-section {
+      background: var(--off);
+      padding: 6rem 5rem;
+      border-top: 1px solid var(--stone);
+    }
+    .pricing-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .pricing-left h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 400; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .pricing-left p {
+      font-size: 0.9rem; line-height: 1.8; color: var(--mid); max-width: 360px;
+    }
+    .pricing-cards {
+      display: flex; flex-direction: column; gap: 1px;
+      background: var(--stone);
+      border: 1px solid var(--stone);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .pricing-card {
+      background: var(--white);
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .pricing-card-who {
+      display: flex; flex-direction: column; gap: 0.2rem;
+    }
+    .pricing-card-who strong { font-size: 1rem; font-weight: 500; color: var(--dark); }
+    .pricing-card-who span { font-size: 0.75rem; color: var(--mid); }
+    .pricing-card-price {
+      display: flex; align-items: baseline; gap: 0.5rem; text-align: right;
+    }
+    .pricing-eur {
+      font-family: var(--serif);
+      font-size: 2.2rem; color: var(--dark); line-height: 1;
+    }
+
+    .video-section {
+      padding: 6rem 5rem;
+      background: var(--white);
+      border-top: 1px solid var(--stone);
+    }
+    .video-section .section-tag { margin-bottom: 1rem; }
+    .video-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+      font-weight: 400; margin-bottom: 2.5rem;
+    }
+    .video-wrap {
+      max-width: 800px;
+    }
+    .video-wrap video {
+      width: 100%; border-radius: 0.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      display: block;
+    }
+
+    .hero-left > * { animation: fadeUp 0.65s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+    .hero-left > *:nth-child(5) { animation-delay: 0.7s; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 5rem 1.5rem 4rem; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--stone); padding: 2rem 1.5rem; }
+      .what-is { grid-template-columns: 1fr; }
+      .what-left, .what-right { padding: 4rem 1.5rem; }
+      .benefits { padding: 4rem 1.5rem; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .benefit-card { padding: 1.8rem 1.5rem; }
+      .benefits-grid { gap: 1rem; }
+      .video-section { padding: 4rem 1.5rem; }
+      .hero-phones { margin-top: 2.5rem; }
+      .pricing-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pricing-section { padding: 4rem 1.5rem; }
+      .pricing-card { padding: 1.6rem 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalClinic", "name": "Hyperbaric Chamber Varna", "alternateName": "Барокамера Варна", "legalName": "О-ТЕРАПИ ДЗЗД", "url": "https://barokamera-varna.com/en/", "image": "https://barokamera-varna.com/images/og.jpg", "telephone": ["+359887826832", "+359888536147"], "email": "o-terapi@mail.bg", "address": {"@type": "PostalAddress", "streetAddress": "11 Rodopi St.", "addressLocality": "Varna", "postalCode": "9000", "addressCountry": "BG"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.2176209, "longitude": 27.9092189}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "14:00"}], "priceRange": "25–€30"}</script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/en/"><svg class="nav-mark" aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="13" cy="19.5" r="4.6" fill="currentColor" opacity=".9"/><circle cx="20.2" cy="11.8" r="2.7" fill="currentColor" opacity=".6"/><circle cx="21.6" cy="19.8" r="1.6" fill="currentColor" opacity=".45"/></svg><span class="nav-logo-text"><span class="nav-logo-name">Hyperbaric Chamber Varna</span><span class="nav-logo-sub">HBOT · 11 Rodopi St.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="/en/" class="active">HBOT</a></li>
+    <li><a href="/en/chamber">The Chamber</a></li>
+    <li><a href="/en/indications">Indications</a></li>
+    <li><a href="/en/contraindications">Contraindications</a></li>
+    <li><a href="/en/contact" class="nav-cta">Contact</a></li>
+  </ul>
+<a class="lang-switch" href="/" hreflang="bg" lang="bg" aria-label="Български">BG</a>
+<button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Hyperbaric oxygen therapy</span>
+    <h1>Breathe<br/>deeply.<br/><em>Live</em><br/>fully.</h1>
+    <p class="hero-sub">A modern hyperbaric chamber in Varna — painless therapy with pressurised oxygen for faster recovery and better health.</p>
+    <div class="hero-actions">
+      <a href="/en/contact#booking" class="btn-primary">Book a session →</a>
+      <a href="/en/indications" class="btn-outline">Indications</a>
+    </div>
+    <div class="hero-phones">
+      <div class="phone-item">
+        <span class="phone-label">Phone</span>
+        <a class="phone-num" href="tel:+359887826832">+359 887 826 832</a>
+      </div>
+      <div class="phone-item">
+        <span class="phone-label">&nbsp;</span>
+        <a class="phone-num" href="tel:+359888536147">+359 888 536 147</a>
+        <a class="viber-link" href="viber://chat?number=%2B359888536147" title="Message us on Viber at +359 888 536 147"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.1-.4 0-.9.2-3-.7-2.6-1.1-4.2-3.7-4.3-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Viber</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Animated bubbles -->
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="hero-visual">
+      <div class="hero-pulse">
+        <span class="pulse-num">3×</span>
+        <span class="pulse-label">more oxygen</span>
+      </div>
+      <div class="hero-chips">
+        <div class="hero-chip">
+          <div class="hero-chip-val">4+1</div>
+          <div class="hero-chip-label">seats in the chamber</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-val">8</div>
+          <div class="hero-chip-label">therapeutic effects</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-val">0</div>
+          <div class="hero-chip-label">side effects</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-val">EN</div>
+          <div class="hero-chip-label">European-standard certified chamber</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">3×</span>
+    <span class="stat-label">More oxygen in the lungs</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">8</span>
+    <span class="stat-label">Physiological therapeutic effects</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">0</span>
+    <span class="stat-label">Harmful side effects</span>
+  </div>
+</div>
+
+<section class="what-is">
+  <div class="what-left">
+    <span class="section-tag">What is HBOT</span>
+    <h2>Medicine<br/>based on<br/><em>oxygen</em></h2>
+    <p>Hyperbaric oxygen therapy is a method of breathing oxygen under high pressure for medical purposes. It is carried out in special devices called hyperbaric chambers.</p>
+    <p style="margin-top:1.2rem;">HBOT is painless, has no harmful side effects, and the therapeutic doses of oxygen pose no risk to the patient. The therapy has a relaxing effect.</p>
+    <p style="margin-top:1.2rem;font-size:0.85rem;">The method works by raising the partial pressure of oxygen in body tissues — the lungs take in up to three times more oxygen. Oxygen transport in the blood plasma also increases significantly.</p>
+  </div>
+  <div class="what-right">
+    <div class="effect-item">
+      <span class="effect-num">01</span>
+      <div class="effect-body">
+        <strong>Restorative effect</strong>
+        <p>Activates biosynthetic and reparative (healing) processes.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">02</span>
+      <div class="effect-body">
+        <strong>Stimulating effect</strong>
+        <p>Regulates the body's functional and metabolic activity.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">03</span>
+      <div class="effect-body">
+        <strong>Detoxifying effect</strong>
+        <p>Prevents the formation of toxic metabolites and activates their breakdown.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">04</span>
+      <div class="effect-body">
+        <strong>Immunomodulating effect</strong>
+        <p>Stimulates the activity of the immune system.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">05</span>
+      <div class="effect-body">
+        <strong>Vasomotor effect</strong>
+        <p>Improves cerebral blood flow in the affected areas (stroke). Lowers intracranial pressure.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">06</span>
+      <div class="effect-body">
+        <strong>Deblocking effect</strong>
+        <p>Restores inactivated haemoglobin, myoglobin and a number of liver enzymes.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">07</span>
+      <div class="effect-body">
+        <strong>Pharmacodynamic effect</strong>
+        <p>Enhances the action of antibacterial and cytostatic drugs.</p>
+      </div>
+    </div>
+    <div class="effect-item">
+      <span class="effect-num">08</span>
+      <div class="effect-body">
+        <strong>Bioenergetic effect</strong>
+        <p>Normalises the body's energy balance and builds up an oxygen reserve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefits-header">
+    <div class="section-tag">Who it is for</div>
+    <h2>A therapy for everyone</h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card soft-card">
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2"/><path d="M10 2.5h4M12 2.5V6M18.5 6.5l1.5-1.5"/></svg></div>
+      <h3>Athletes</h3>
+      <p>For better preparation and full recovery after demanding training and competitions.</p>
+    </div>
+    <div class="benefit-card soft-card">
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3.5l1.6 4.9 4.9 1.6-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6z"/><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
+      <h3>Beauty &amp; skin</h3>
+      <p>Improves skin elasticity and circulation without invasive dermatological procedures.</p>
+    </div>
+    <div class="benefit-card soft-card">
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg></div>
+      <h3>Immunity</h3>
+      <p>For anyone who wants to improve their immune, hormonal and metabolic health.</p>
+    </div>
+    <div class="benefit-card soft-card">
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path d="M7 12.5h2.6l1.4-2.6 2 4.8 1.4-2.2H17"/></svg></div>
+      <h3>Therapeutic use</h3>
+      <p>Used successfully for stroke, intoxication and a range of chronic conditions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <div class="pricing-left">
+      <div class="section-tag">Prices</div>
+      <h2>Price per<br/>session</h2>
+      <p>One session lasts about 60 minutes. For the best therapeutic effect, a course of 10 sessions is recommended. Contact us for more information.</p>
+      <br/>
+      <a href="/en/contact#booking" class="btn-primary" style="display:inline-flex;width:fit-content;">Book a session →</a>
+    </div>
+    <div>
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <div class="pricing-card-who">
+            <strong>Adults</strong>
+            <span>per session</span>
+          </div>
+          <div class="pricing-card-price">
+            <span class="pricing-eur">€30</span>
+          </div>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-card-who">
+            <strong>Children</strong>
+            <span>per session</span>
+          </div>
+          <div class="pricing-card-price">
+            <span class="pricing-eur">€25</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="video-section">
+  <div class="section-tag">Video</div>
+  <h2>See the chamber in action</h2>
+  <div class="video-wrap">
+    <video controls preload="none" poster="/videos/poster.jpg" controlslist="nodownload">
+      <source src="/videos/ivan--.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <h2>Ready to take the first step?</h2>
+  <div class="cta-strip-right">
+    <a href="tel:+359887826832" class="btn-white">Call us now</a>
+    <a href="viber://chat?number=%2B359888536147" class="btn-white btn-viber">Message us on Viber</a>
+    <span class="cta-address">📍 11 Rodopi St., Varna, Bulgaria</span>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="/en/">Hyperbaric Chamber Varna</a>
+  <ul class="footer-links">
+    <li><a href="/en/">HBOT</a></li>
+    <li><a href="/en/chamber">The Chamber</a></li>
+    <li><a href="/en/indications">Indications</a></li>
+    <li><a href="/en/contraindications">Contraindications</a></li>
+    <li><a href="/en/contact">Contact</a></li>
+  </ul>
+  <div class="footer-info">
+    <a href="tel:+359887826832">+359 887 826 832</a>
+    <a href="tel:+359888536147">+359 888 536 147</a>
+    <a class="viber-link" href="viber://chat?number=%2B359888536147" title="Message us on Viber at +359 888 536 147"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.1-.4 0-.9.2-3-.7-2.6-1.1-4.2-3.7-4.3-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Viber</span></a>
+    <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
+    <span>11 Rodopi St., Varna, Bulgaria</span>
+    <span>Mon–Fri 9:00–18:00 · Sat–Sun 10:00–14:00</span>
+    <a href="/en/privacy">Privacy and Cookies</a>
+  </div>
+</footer>
+
+
+<div class="mobile-cta" role="navigation" aria-label="Quick contact">
+  <a href="tel:+359887826832"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Call</span></a>
+  <a href="viber://chat?number=%2B359888536147" class="mc-viber"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2z"/></svg><span>Viber</span></a>
+  <a href="/en/contact#booking" class="mc-book"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 8H5v9h14v-9z"/></svg><span>Booking</span></a>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  var btn = document.getElementById("scrollTop");
+  var topNav = document.querySelector("nav");
+  function onScroll(){ btn.classList.toggle("visible", window.scrollY > 400); topNav.classList.toggle("scrolled", window.scrollY > 10); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="/en/" class="active">HBOT</a></li>
+    <li><a href="/en/chamber" class="">The Chamber</a></li>
+    <li><a href="/en/indications" class="">Indications</a></li>
+    <li><a href="/en/contraindications" class="">Contraindications</a></li>
+    <li><a href="/en/contact" class="nav-cta ">Contact</a></li>
+  </ul>
+  <div class="mobile-menu-contact">
+    <a href="tel:+359887826832">+359 887 826 832</a>
+    <a href="tel:+359888536147">+359 888 536 147</a>
+    <a class="viber-link" href="viber://chat?number=%2B359888536147">Viber</a>
+    <span>Mon–Fri 9:00–18:00 · Sat–Sun 10:00–14:00</span>
+  </div>
+</div>
+<script>
+  var ham = document.getElementById("hamburger");
+  var mob = document.getElementById("mobileMenu");
+  ham.addEventListener("click", function(){
+    ham.classList.toggle("open");
+    mob.classList.toggle("open");
+    document.body.style.overflow = mob.classList.contains("open") ? "hidden" : "";
+  });
+  mob.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      ham.classList.remove("open");
+      mob.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+  });
+</script>
+<script src="/effects.js" defer></script>
+</body>
+</html>

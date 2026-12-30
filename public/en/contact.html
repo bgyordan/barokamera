@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact and Booking — Hyperbaric Chamber Varna</title>
+  <meta name="description" content="Contact Hyperbaric Chamber Varna — 11 Rodopi St., Varna, Bulgaria, tel. +359 887 826 832, +359 888 536 147. Opening hours, prices and booking." />
+  <link rel="canonical" href="https://barokamera-varna.com/en/contact" />
+  <link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/kontakti" />
+  <link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/contact" />
+  <link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/contact" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#2a5f8f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="bg_BG" />
+  <meta property="og:site_name" content="Hyperbaric Chamber Varna" />
+  <meta property="og:title" content="Contact and Booking — Hyperbaric Chamber Varna" />
+  <meta property="og:description" content="Contact Hyperbaric Chamber Varna — 11 Rodopi St., Varna, Bulgaria, tel. +359 887 826 832, +359 888 536 147. Opening hours, prices and booking." />
+  <meta property="og:url" content="https://barokamera-varna.com/en/contact" />
+  <meta property="og:image" content="https://barokamera-varna.com/images/og.jpg" />
+  <link rel="preload" href="/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+    }
+    .contacts-info {
+      padding: 6rem 5rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 3rem;
+    }
+    .contact-block { display: flex; flex-direction: column; gap: 0.4rem; }
+    .contact-block-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid);
+    }
+    .contact-block-value {
+      font-family: var(--serif); font-size: 1.4rem; color: var(--dark); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-block-value:hover { color: var(--accent); }
+    .contact-block-value.small { font-family: var(--sans); font-size: 1rem; font-weight: 400; }
+
+    .price-box {
+      border: 1px solid var(--stone);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: var(--off);
+    }
+    .price-item {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--stone);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .price-who { font-size: 0.8rem; font-weight: 500; color: var(--dark); }
+    .price-amounts { display: flex; align-items: baseline; gap: 0.6rem; }
+    .price-eur { font-family: var(--serif); font-size: 1.8rem; color: var(--dark); line-height: 1; }
+
+    .contacts-map {
+      background: var(--off);
+      border-left: 1px solid var(--stone);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-iframe {
+      width: 100%; height: 100%; min-height: 500px; border: none;
+    }
+    .map-placeholder {
+      width: 100%; height: 100%; min-height: 500px; display: flex; align-items: center; justify-content: center;
+      background-color: #eef1f3;
+      background-image:
+        linear-gradient(rgba(42,95,143,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(42,95,143,0.07) 1px, transparent 1px),
+        radial-gradient(circle at 50% 44%, rgba(42,95,143,0.10) 0 110px, transparent 111px);
+      background-size: 40px 40px, 40px 40px, 100% 100%;
+    }
+    .map-ph-inner { text-align: center; padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; color: var(--accent); }
+    .map-ph-title { font-family: var(--serif); font-size: 1.4rem; color: var(--dark); }
+    .map-ph-note { font-size: 0.82rem; color: var(--mid); max-width: 280px; line-height: 1.6; }
+    .map-ph-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 0.6rem; }
+    .map-ph-btn { border: none; cursor: pointer; font-family: inherit; }
+    .map-ph-actions .btn-outline { background: var(--white); color: var(--dark); }
+    .contacts-map .map-overlay-card { display: none; }
+    .contacts-map.map-on .map-overlay-card { display: block; }
+
+    .map-overlay-card {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      background: var(--white);
+      border: 1px solid var(--stone);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.8rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    .map-overlay-card strong { display: block; font-size: 0.85rem; color: var(--dark); margin-bottom: 0.2rem; }
+    .map-overlay-card span { font-size: 0.75rem; color: var(--mid); }
+
+    .entity-section {
+      padding: 4rem 5rem;
+      border-top: 1px solid var(--stone);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    }
+    .entity-name { font-family: var(--serif); font-size: 1.5rem; color: var(--dark); }
+    .entity-sub { font-size: 0.8rem; color: var(--mid); margin-top: 0.3rem; }
+
+    .viber-lg { font-size: 0.8rem; padding: 0.45rem 1rem; margin-top: 0.3rem; }
+    .contact-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .booking {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+      padding: 6rem 5rem; background: var(--off); border-top: 1px solid var(--stone);
+      scroll-margin-top: 80px;
+    }
+    .booking .section-tag { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; display: block; }
+    .booking h2 { font-family: var(--serif); font-size: clamp(2rem, 3vw, 3rem); font-weight: 400; line-height: 1.15; margin-bottom: 1.2rem; }
+    .booking h2 em { font-style: italic; color: var(--accent); }
+    .booking-intro p { font-size: 0.95rem; line-height: 1.8; color: var(--mid); max-width: 380px; }
+    .booking-phones { margin-top: 1.5rem; font-size: 0.85rem !important; }
+    .booking-phones a { color: var(--dark); text-decoration: none; font-weight: 500; }
+    .booking-phones a:hover { color: var(--accent); }
+    .booking-phones-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.5rem; font-size: 0.95rem; }
+    .booking-phones-list a[href^="tel:"] { color: var(--dark); text-decoration: none; font-weight: 500; }
+    .booking-phones-list a[href^="tel:"]:hover { color: var(--accent); }
+    .booking-phones-list .sep { color: #c4bcb1; }
+    .booking-phones-list .viber-link { margin-left: 0.2rem; }
+
+    .booking-box { background: var(--white); border: 1px solid var(--stone); border-radius: 1rem; padding: 2.5rem; }
+    .booking-fallback { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+    .booking-fallback p { font-size: 0.9rem; color: var(--mid); }
+    .booking-fallback-phone { font-family: var(--serif); font-size: 1.8rem; color: var(--dark); text-decoration: none; }
+    .booking-fallback-phone:hover { color: var(--accent); }
+    .booking-hours { margin-top: 0.8rem; font-size: 0.8rem !important; }
+
+    .booking-form { display: flex; flex-direction: column; gap: 1.3rem; }
+    .booking-form[hidden] { display: none; }
+    .field { display: flex; flex-direction: column; gap: 0.45rem; border: none; min-width: 0; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field label, .field legend { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding: 0; }
+    .field legend { margin-bottom: 0.45rem; }
+    .optional { text-transform: none; letter-spacing: 0; font-weight: 300; }
+    .field input[type=text], .field input[type=tel], .field input[type=date], .field select, .field textarea {
+      font: inherit; font-weight: 400; font-size: 0.95rem; color: var(--dark);
+      background: var(--off); border: 1px solid var(--stone); border-radius: 0.6rem;
+      padding: 0.8rem 1rem; width: 100%; transition: border-color 0.2s, background 0.2s;
+    }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: var(--white); }
+    .field input.invalid { border-color: #b3261e; }
+    .field-hint { font-size: 0.78rem; color: var(--mid); line-height: 1.5; }
+    .choice-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .field label.choice { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; font-weight: 400; color: var(--dark);
+      border: 1px solid var(--stone); border-radius: 2rem; padding: 0.55rem 1rem; cursor: pointer; text-transform: none !important; letter-spacing: 0 !important; }
+    .field label.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-light); }
+    .choice input { accent-color: var(--accent); }
+    .consent { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.8rem; line-height: 1.6; color: var(--mid); cursor: pointer; }
+    .consent input { margin-top: 0.3rem; accent-color: var(--accent); flex-shrink: 0; }
+    .consent a { color: var(--accent); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .booking-submit { border: none; cursor: pointer; align-self: flex-start; font-family: inherit; }
+    .booking-submit:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .form-status { font-size: 0.85rem; line-height: 1.6; min-height: 1.2em; }
+    .form-status.ok { color: #1e6b3a; }
+    .form-status.err { color: #b3261e; }
+    .booking-done { text-align: left; }
+    .booking-done h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .booking-done p { font-size: 0.95rem; line-height: 1.8; color: var(--mid); }
+
+    @media (max-width: 900px) {
+      .booking { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+      .booking-box { padding: 1.5rem; }
+      .field-row { grid-template-columns: 1fr; }
+      .contacts-layout { grid-template-columns: 1fr; }
+      .contacts-info { padding: 4rem 1.5rem; }
+      .contacts-map { border-left: none; border-top: 1px solid var(--stone); }
+      .entity-section { padding: 3rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      .price-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/en/"><svg class="nav-mark" aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="13" cy="19.5" r="4.6" fill="currentColor" opacity=".9"/><circle cx="20.2" cy="11.8" r="2.7" fill="currentColor" opacity=".6"/><circle cx="21.6" cy="19.8" r="1.6" fill="currentColor" opacity=".45"/></svg><span class="nav-logo-text"><span class="nav-logo-name">Hyperbaric Chamber Varna</span><span class="nav-logo-sub">HBOT · 11 Rodopi St.</span></span></a>
+  <ul class="nav-links">
+    <li><a href="/en/">HBOT</a></li>
+    <li><a href="/en/chamber">The Chamber</a></li>
+    <li><a href="/en/indications">Indications</a></li>
+    <li><a href="/en/contraindications">Contraindications</a></li>
+    <li><a href="/en/contact" class="nav-cta active">Contact</a></li>
+  </ul>
+<a class="lang-switch" href="/kontakti" hreflang="bg" lang="bg" aria-label="Български">BG</a>
+<button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <span class="page-tag fade-up fade-up-1">Contact us</span>
+    <h1 class="fade-up fade-up-2">Contact</h1>
+  </div>
+</div>
+
+<div class="contacts-layout">
+  <div class="contacts-info">
+    <div class="contact-block">
+      <span class="contact-block-label">Address</span>
+      <span class="contact-block-value small">11 Rodopi St., Varna, Bulgaria</span>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Phone</span>
+      <a class="contact-block-value" href="tel:+359887826832">+359 887 826 832</a>
+      <a class="contact-block-value" href="tel:+359888536147">+359 888 536 147</a>
+      <a class="viber-link viber-lg" href="viber://chat?number=%2B359888536147" title="Message us on Viber at +359 888 536 147"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.1-.4 0-.9.2-3-.7-2.6-1.1-4.2-3.7-4.3-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Message us on Viber</span></a>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Email</span>
+      <a class="contact-block-value small" href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Opening hours</span>
+      <span class="contact-block-value small">Monday – Friday: 9:00 – 18:00</span>
+      <span class="contact-block-value small">Saturday and Sunday: 10:00 – 14:00</span>
+    </div>
+    <div class="contact-block">
+      <span class="contact-block-label">Price per session</span>
+      <div class="price-box">
+        <div class="price-item">
+          <span class="price-who">Adults</span>
+          <div class="price-amounts">
+            <span class="price-eur">€30</span>
+          </div>
+        </div>
+        <div class="price-item">
+          <span class="price-who">Children</span>
+          <div class="price-amounts">
+            <span class="price-eur">€25</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-actions">
+      <a href="#booking" class="btn-primary">Book a session →</a>
+      <a href="tel:+359887826832" class="btn-outline">Call us</a>
+    </div>
+  </div>
+
+  <div class="contacts-map">
+    <div class="map-placeholder" id="mapPlaceholder" data-src="https://www.google.com/maps?q=43.2176209,27.9092189&z=17&hl=en&output=embed">
+      <div class="map-ph-inner">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <p class="map-ph-title">11 Rodopi St., Varna</p>
+        <p class="map-ph-note">The map loads from Google Maps only after you click.</p>
+        <div class="map-ph-actions">
+          <button type="button" class="btn-primary map-ph-btn" id="mapLoad">Show map</button>
+          <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=43.2176209%2C27.9092189" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+    <div class="map-overlay-card">
+      <strong>Hyperbaric Chamber Varna</strong>
+      <span>11 Rodopi St., Varna</span>
+    </div>
+  </div>
+</div>
+
+<section class="booking" id="booking">
+  <div class="booking-intro">
+    <span class="section-tag">Booking</span>
+    <h2>Book a <em>session</em></h2>
+    <p>Leave your name and phone number and choose a convenient day. We will call you to confirm the time.</p>
+    <p class="booking-phones">Prefer to call?</p>
+    <p class="booking-phones-list"><a href="tel:+359887826832">+359 887 826 832</a><span class="sep">·</span><a href="tel:+359888536147">+359 888 536 147</a><a class="viber-link" href="viber://chat?number=%2B359888536147" title="Message us on Viber at +359 888 536 147"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.1-.4 0-.9.2-3-.7-2.6-1.1-4.2-3.7-4.3-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Viber</span></a></p>
+  </div>
+
+  <div class="booking-box">
+    <div class="booking-fallback" id="bookingFallback">
+      <p>To book a session, call</p>
+      <a class="booking-fallback-phone" href="tel:+359887826832">+359 887 826 832</a>
+      <a class="booking-fallback-phone" href="tel:+359888536147">+359 888 536 147</a>
+      <a class="viber-link" href="viber://chat?number=%2B359888536147" title="Message us on Viber at +359 888 536 147"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.1-.4 0-.9.2-3-.7-2.6-1.1-4.2-3.7-4.3-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Viber</span></a>
+      <p class="booking-hours">Mon–Fri 9:00–18:00 · Sat–Sun 10:00–14:00</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm" hidden novalidate>
+      <div class="field">
+        <label for="f-name">Full name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required />
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+44 7700 900123" required />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-date">Preferred day</label>
+          <input id="f-date" name="date" type="date" />
+        </div>
+        <div class="field">
+          <label for="f-time">Time of day</label>
+          <select id="f-time" name="time">
+            <option value="">No preference</option>
+            <option value="Сутрин">Morning</option>
+            <option value="Обед">Midday</option>
+            <option value="Следобед">Afternoon</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend>Session for</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="who" value="Възрастен" checked /> Adult</label>
+          <label class="choice"><input type="radio" name="who" value="Дете" /> Child</label>
+          <label class="choice"><input type="radio" name="who" value="Курс от 10 процедури" /> Course of 10</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-note">Note <span class="optional">(optional)</span></label>
+        <textarea id="f-note" name="note" rows="3" maxlength="500"></textarea>
+        <span class="field-hint">Please do not describe your health condition here — we will discuss it by phone.</span>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <label class="consent">
+        <input type="checkbox" name="consent" required />
+        <span>I agree that my data may be used only to contact me about this booking. <a href="/en/privacy" target="_blank">Privacy policy</a></span>
+      </label>
+      <div id="turnstileBox"></div>
+      <button type="submit" class="btn-primary booking-submit">Send request →</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<div class="entity-section">
+  <div>
+    <div class="entity-name">O-TERAPI DZZD</div>
+    <div class="entity-sub">Registered company name (О-ТЕРАПИ ДЗЗД)</div>
+  </div>
+  <a href="/en/indications" class="btn-outline">See indications →</a>
+</div>
+
+<footer>
+  <a class="footer-logo" href="/en/">Hyperbaric Chamber Varna</a>
+  <ul class="footer-links">
+    <li><a href="/en/">HBOT</a></li>
+    <li><a href="/en/chamber">The Chamber</a></li>
+    <li><a href="/en/indications">Indications</a></li>
+    <li><a href="/en/contraindications">Contraindications</a></li>
+    <li><a href="/en/contact">Contact</a></li>
+  </ul>
+  <div class="footer-info">
+    <a href="tel:+359887826832">+359 887 826 832</a>
+    <a href="tel:+359888536147">+359 888 536 147</a>
+    <a class="viber-link" href="viber://chat?number=%2B359888536147" title="Message us on Viber at +359 888 536 147"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2zm4.6 11.6c-.2.6-1.1 1.1-1.6 1.1-.4 0-.9.2-3-.7-2.6-1.1-4.2-3.7-4.3-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Viber</span></a>
+    <a href="mailto:o-terapi@mail.bg">o-terapi@mail.bg</a>
+    <span>11 Rodopi St., Varna, Bulgaria</span>
+    <span>Mon–Fri 9:00–18:00 · Sat–Sun 10:00–14:00</span>
+    <a href="/en/privacy">Privacy and Cookies</a>
+  </div>
+</footer>
+
+
+<div class="mobile-cta" role="navigation" aria-label="Quick contact">
+  <a href="tel:+359887826832"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Call</span></a>
+  <a href="viber://chat?number=%2B359888536147" class="mc-viber"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5V22l3.9-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2 12 2z"/></svg><span>Viber</span></a>
+  <a href="/en/contact#booking" class="mc-book"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 8H5v9h14v-9z"/></svg><span>Booking</span></a>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  var btn = document.getElementById("scrollTop");
+  var topNav = document.querySelector("nav");
+  function onScroll(){ btn.classList.toggle("visible", window.scrollY > 400); topNav.classList.toggle("scrolled", window.scrollY > 10); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="/en/" class="">HBOT</a></li>
+    <li><a href="/en/chamber" class="">The Chamber</a></li>
+    <li><a href="/en/indications" class="">Indications</a></li>
+    <li><a href="/en/contraindications" class="">Contraindications</a></li>
+    <li><a href="/en/contact" class="nav-cta active">Contact</a></li>
+  </ul>
+  <div class="mobile-menu-contact">
+    <a href="tel:+359887826832">+359 887 826 832</a>
+    <a href="tel:+359888536147">+359 888 536 147</a>
+    <a class="viber-link" href="viber://chat?number=%2B359888536147">Viber</a>
+    <span>Mon–Fri 9:00–18:00 · Sat–Sun 10:00–14:00</span>
+  </div>
+</div>
+<script>
+  var ham = document.getElementById("hamburger");
+  var mob = document.getElementById("mobileMenu");
+  ham.addEventListener("click", function(){
+    ham.classList.toggle("open");
+    mob.classList.toggle("open");
+    document.body.style.overflow = mob.classList.contains("open") ? "hidden" : "";
+  });
+  mob.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      ham.classList.remove("open");
+      mob.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+  });
+</script>
+<script>
+  (function(){
+    var ph=document.getElementById("mapPlaceholder"), b=document.getElementById("mapLoad");
+    if(!ph||!b) return;
+    b.addEventListener("click", function(){
+      var f=document.createElement("iframe");
+      f.className="map-iframe"; f.src=ph.getAttribute("data-src"); f.loading="lazy";
+      f.title="Map — Hyperbaric Chamber Varna, 11 Rodopi St."; f.referrerPolicy="no-referrer-when-downgrade"; f.allowFullscreen=true;
+      ph.replaceWith(f); f.parentNode.classList.add("map-on");
+    });
+  })();
+</script>
+<script src="/booking.js" defer></script>
+<script src="/effects.js" defer></script>
+</body>
+</html>
