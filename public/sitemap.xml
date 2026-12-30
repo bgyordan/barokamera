@@ -1,9 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-	<url><loc>https://barokamera-varna.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-	<url><loc>https://barokamera-varna.com/barokamera</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-	<url><loc>https://barokamera-varna.com/protivopokazania</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-	<url><loc>https://barokamera-varna.com/kontakti</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-	<url><loc>https://barokamera-varna.com/prilozhenie</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-	<url><loc>https://barokamera-varna.com/poveritelnost</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+	<url><loc>https://barokamera-varna.com/</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/"/>
+		<changefreq>monthly</changefreq><priority>1.0</priority></url>
+	<url><loc>https://barokamera-varna.com/en/</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/"/>
+		<changefreq>monthly</changefreq><priority>1.0</priority></url>
+	<url><loc>https://barokamera-varna.com/barokamera</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/barokamera"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/chamber"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/chamber"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/en/chamber</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/barokamera"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/chamber"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/chamber"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/prilozhenie</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/prilozhenie"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/indications"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/indications"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/en/indications</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/prilozhenie"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/indications"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/indications"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/protivopokazania</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/protivopokazania"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/contraindications"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/contraindications"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/en/contraindications</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/protivopokazania"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/contraindications"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/contraindications"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/kontakti</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/kontakti"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/contact"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/contact"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/en/contact</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/kontakti"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/contact"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/contact"/>
+		<changefreq>monthly</changefreq><priority>0.8</priority></url>
+	<url><loc>https://barokamera-varna.com/poveritelnost</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/poveritelnost"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/privacy"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/privacy"/>
+		<changefreq>yearly</changefreq><priority>0.3</priority></url>
+	<url><loc>https://barokamera-varna.com/en/privacy</loc>
+		<xhtml:link rel="alternate" hreflang="bg" href="https://barokamera-varna.com/poveritelnost"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://barokamera-varna.com/en/privacy"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://barokamera-varna.com/en/privacy"/>
+		<changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

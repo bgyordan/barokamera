@@ -488,3 +488,19 @@ h1, h2, h3 { overflow-wrap: break-word; }
   body .hero h1 { font-size: min(3rem, 13vw); }
   body .contact-block-value:not(.small) { font-size: min(1.4rem, 7.5vw); }
 }
+
+/* Превключвател на езика (BG / EN) */
+.nav-links { margin-left: auto; }
+.lang-switch {
+  margin-left: 1.5rem; padding: 0.5rem 0.8rem; border: 1px solid var(--stone); border-radius: 2rem;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; line-height: 1; color: var(--dark); text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lang-switch:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 900px) { .lang-switch { margin-left: auto; margin-right: 0.9rem; padding: 0.65rem 0.8rem; } }
+@media (min-width: 901px) and (max-width: 1150px) {
+  nav { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .nav-links { gap: 1.2rem; }
+  .nav-links a { letter-spacing: 0.05em; white-space: nowrap; }
+}
+@media (max-width: 900px) { html[lang="en"] .nav-logo-name { font-size: 1rem; } }

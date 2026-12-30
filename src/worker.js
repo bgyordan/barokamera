@@ -97,6 +97,7 @@ async function handleBooking(request, env) {
     time: ["Сутрин", "Обед", "Следобед"].includes(body.time) ? body.time : "Без значение",
     who: ["Възрастен", "Дете", "Курс от 10 процедури"].includes(body.who) ? body.who : "—",
     note: clean(body.note, 500),
+    english: body.lang === "en", // заявка от английската версия (/en/contact)
   };
   if (data.name.length < 2 || !/^[+0-9][0-9 ()\-]{6,19}$/.test(data.phone)) {
     return json({ ok: false, error: "invalid" }, 400);
@@ -116,6 +117,7 @@ async function handleBooking(request, env) {
     `Предпочитан ден: ${dateBg}`,
     `Част от деня: ${data.time}`,
     `Процедура за: ${data.who}`,
+    data.english ? "Език: английски (заявката е от английската версия на сайта)" : null,
     data.note ? `Бележка: ${data.note}` : null,
     "",
     `Изпратена: ${new Date().toLocaleString("bg-BG", { timeZone: "Europe/Sofia" })}`,
@@ -128,7 +130,7 @@ async function handleBooking(request, env) {
       from: env.CONTACT_FROM,
       fromName: "Сайт barokamera-varna.com",
       to: env.CONTACT_TO,
-      subject: `Заявка за час: ${data.name}, ${data.phone}`,
+      subject: `Заявка за час${data.english ? " (EN)" : ""}: ${data.name}, ${data.phone}`,
       text,
     });
     await env.MAIL.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, raw));
